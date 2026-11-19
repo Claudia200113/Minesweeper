@@ -1,7 +1,29 @@
+#include "raylib.h"
+#include "raymath.h"
+#include "View.hpp"
 #include <iostream>
+
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    BoardModel model;
+
+    {   
+        View view;
+        InitWindow(view.windowW, view.windowH, "Ultimate Minesweeper");
+        SetTargetFPS(60);
+
+        while (!WindowShouldClose()) {
+            //controller.handleInput(model);
+
+            BeginDrawing();
+            view.draw(model);
+            EndDrawing();
+        }
+    } 
+
+    CloseWindow();
+    return 0;
 }
+
 

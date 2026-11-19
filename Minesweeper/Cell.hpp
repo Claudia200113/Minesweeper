@@ -7,11 +7,13 @@ public:
 
 	int getNeighbors() const;
 
-	CellState getCellState() const;
+	CellState getCellState();
 
 private:
 	
 	bool isMine;
 
 	int neighbors;
+
+	CellState state;
 };

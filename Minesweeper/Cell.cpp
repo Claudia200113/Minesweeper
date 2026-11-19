@@ -9,3 +9,7 @@ bool Cell::getIsMine() const {
 int Cell::getNeighbors() const {
 	return neighbors;
 }
+
+/*Cell::CellState getCellState() {
+	return state;
+}*/
