@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Minesweeper/Minesweeper.vcxproj" />
+  <Project Path="Minesweeper/Minesweeper.vcxproj" Id="8afaba50-0332-4f31-8785-0d7bc71fa9c7" />
 </Solution>

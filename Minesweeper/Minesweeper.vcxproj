@@ -139,7 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BoardModel.cpp" />
+    <ClCompile Include="Controller.cpp" />
     <ClCompile Include="Minesweeper.cpp" />
+    <ClCompile Include="View.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BoardModel.hpp" />
+    <ClInclude Include="Controller.hpp" />
+    <ClInclude Include="View.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

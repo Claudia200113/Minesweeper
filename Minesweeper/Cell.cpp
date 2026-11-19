@@ -1,0 +1,11 @@
+#include "Cell.hpp"
+
+
+bool Cell::getIsMine() const {
+
+	return isMine;
+}
+
+int Cell::getNeighbors() const {
+	return neighbors;
+}
