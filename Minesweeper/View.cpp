@@ -18,15 +18,38 @@ void View::draw(const BoardModel& model) {
 
 
 void View::drawGrid(const BoardModel& model) {
-	float lineThickness = 1;
-	//FALTA SIZE DEL CUADRADO
-	
-	for (int i { 0 };i < model.board.size(); i ++) { //Rows
-		for (int j{ 0 }; j < model.board[i].size(); j++) { //Columns
-			Rectangle r{ j * BoardLayout::cellSize + BoardLayout::LeftPadding, i * BoardLayout::cellSize + BoardLayout::TopPadding, BoardLayout::cellSize, BoardLayout::cellSize };
+	Vector2 mp = GetMousePosition();
+	float lineThickness = 0.5;
+	int leftB = BoardLayout::LEFT_PADDING;
+	int topB = BoardLayout::TOP_PADDING;
+	int cellS{0};
+	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
+
+	switch (model.diff) {
+	case model.Beginner || model.Intermediate:
+		cellS = 400 / model.columns;
+		break;
+	case model.Expert:
+		cellS = 600 / model.columns;
+		break;
+	}
+
+	BoardLayout::cellSize = cellS;
+
+	for (int i { 0 };i < model.rows; i ++) { //Rows
+		for (int j{ 0 }; j < model.columns; j++) { //Columns
+			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
 			DrawRectangleRec(r, GRAY);
 			DrawRectangleLinesEx(r, lineThickness, BLACK);
 		}
+	}
+
+
+	//Draw highlighted cell
+	if (coords != std::nullopt) {
+		//Retrieves the used cell and draws a yellow rectangle on it
+		Rectangle r = BoardLayout::cellRect(coords.value());
+		DrawRectangleRec(r, YELLOW);
 	}
 
 }

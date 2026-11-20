@@ -8,7 +8,7 @@ void Controller::handleInput(BoardModel& model) {
 
 	//Mouse inputs
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		model.initializeBoard(model.Beginner);
+		model.initializeBoard(model.Expert);
 	}
 	
 }

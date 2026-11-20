@@ -151,6 +151,7 @@
     <ClInclude Include="BoardModel.hpp" />
     <ClInclude Include="Cell.hpp" />
     <ClInclude Include="Controller.hpp" />
+    <ClInclude Include="Coordinates.hpp" />
     <ClInclude Include="View.hpp" />
   </ItemGroup>
   <ItemGroup>

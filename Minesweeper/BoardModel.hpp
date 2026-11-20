@@ -7,6 +7,8 @@
 class BoardModel {
 
 public:
+	static int columns;
+	static int rows;
 
 	static std::vector<std::vector<Cell>> board;
 
@@ -16,8 +18,10 @@ public:
 
 	void initializeBoard(Difficulty);
 
+	Difficulty diff {};
 private:
 	
+
 
 	//POR HACER: Recibir la posiscion del mouse para saber donde fue el primer click
 	void assignMines();
