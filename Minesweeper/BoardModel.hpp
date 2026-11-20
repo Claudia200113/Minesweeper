@@ -14,9 +14,10 @@ public:
 
 	enum Difficulty { Beginner, Intermediate, Expert};
 
+	void initializeBoard(Difficulty);
+
 private:
 	
-	void initializeBoard(Difficulty);
 
 	//POR HACER: Recibir la posiscion del mouse para saber donde fue el primer click
 	void assignMines();

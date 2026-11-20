@@ -10,6 +10,6 @@ int Cell::getNeighbors() const {
 	return neighbors;
 }
 
-/*Cell::CellState getCellState() {
+Cell::CellState Cell::getCellState() const {
 	return state;
-}*/
+}

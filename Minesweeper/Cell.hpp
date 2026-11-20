@@ -7,13 +7,13 @@ public:
 
 	int getNeighbors() const;
 
-	CellState getCellState();
+	CellState getCellState() const;
 
 private:
 	
-	bool isMine;
+	bool isMine {false};
 
-	int neighbors;
+	int neighbors {0};
 
-	CellState state;
+	CellState state {CellState::Unrevealed};
 };

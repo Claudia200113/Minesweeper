@@ -1,5 +1,7 @@
 #include "BoardLayout.hpp"
 #include <cassert> // assert() in cellRect()
+
+float BoardLayout::cellSize{};
 /*
     //Returns: Returns rectangle shape.
     //Overview: Calculates the rectangle covering all cells.

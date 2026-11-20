@@ -1,9 +1,11 @@
 #include "View.hpp"
+#include "BoardLayout.hpp"
+#include <iostream>
 
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
-	Rectangle playArea{ 75,100,windowW - 150,windowH - 300 };
+	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130};
 
 
@@ -11,13 +13,21 @@ void View::draw(const BoardModel& model) {
 	DrawRectangleRounded(playArea, 0.05, 8, BLUE);
 	DrawRectangleRounded(statsArea, 0.05, 8, ORANGE);
 	drawText(230, 40, "MINESWEEPER", 50, BLACK);
+	drawGrid(model);
 }
 
 
 void View::drawGrid(const BoardModel& model) {
-	/*for (model.board.max_size) {
-		Rectangle(x, y, w, h);
-	}*/
+	float lineThickness = 1;
+	//FALTA SIZE DEL CUADRADO
+	
+	for (int i { 0 };i < model.board.size(); i ++) { //Rows
+		for (int j{ 0 }; j < model.board[i].size(); j++) { //Columns
+			Rectangle r{ j * BoardLayout::cellSize + BoardLayout::LeftPadding, i * BoardLayout::cellSize + BoardLayout::TopPadding, BoardLayout::cellSize, BoardLayout::cellSize };
+			DrawRectangleRec(r, GRAY);
+			DrawRectangleLinesEx(r, lineThickness, BLACK);
+		}
+	}
 
 }
 

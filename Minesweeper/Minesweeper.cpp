@@ -1,12 +1,14 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "View.hpp"
+#include "Controller.hpp"
 #include <iostream>
 
 
 int main()
 {
     BoardModel model;
+    Controller controller;
 
     {   
         View view;
@@ -14,7 +16,7 @@ int main()
         SetTargetFPS(60);
 
         while (!WindowShouldClose()) {
-            //controller.handleInput(model);
+            controller.handleInput(model);
 
             BeginDrawing();
             view.draw(model);

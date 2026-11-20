@@ -1,10 +1,13 @@
 #include "BoardModel.hpp"
+#include "BoardLayout.hpp"
 
 int columns{9};
 int rows{9};
 int mines{10};
 
-void initializeBoard(BoardModel::Difficulty dif) {
+std::vector<std::vector <Cell>> BoardModel::board;
+
+void BoardModel::initializeBoard(BoardModel::Difficulty dif) {
 	switch (dif) {
 	case BoardModel::Difficulty::Beginner:
 		columns = 9;
@@ -23,14 +26,16 @@ void initializeBoard(BoardModel::Difficulty dif) {
 		break;
 	}
 
-	for (int i = 0; i < columns; i++) {
-		for (int j = 0; j < rows; j++) {
-			//BoardModel::board[i][j] = Cell();
-		}
+	board.resize(rows);
+
+	for (int i = 0; i < rows; i++) {
+		board[i].resize(columns);
 	}
+
+	BoardLayout::cellSize = BoardLayout::GameArea / BoardModel::board[0].size();
 }
 
-void assignMines() {
+void BoardModel::assignMines() {
 
 }
 
