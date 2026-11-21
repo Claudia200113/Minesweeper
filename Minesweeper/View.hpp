@@ -15,6 +15,7 @@ public:
     void draw(const BoardModel& model);
 
 private:
+    int cellS{};
 
     void drawGrid(const BoardModel& model);
 

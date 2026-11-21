@@ -13,3 +13,7 @@ int Cell::getNeighbors() const {
 Cell::CellState Cell::getCellState() const {
 	return state;
 }
+
+void Cell::setAsMine() {
+	isMine = true;
+}

@@ -3,6 +3,7 @@
 #include <vector>
 #include "raylib.h"
 #include "Cell.hpp"
+#include "Coordinates.hpp"
 
 class BoardModel {
 
@@ -16,13 +17,14 @@ public:
 
 	enum Difficulty { Beginner, Intermediate, Expert};
 
+	Difficulty difficulty {};
+
 	void initializeBoard(Difficulty);
 
-	Difficulty diff {};
+
+	void assignMines(Coordinates&);
+
 private:
-	
 
 
-	//POR HACER: Recibir la posiscion del mouse para saber donde fue el primer click
-	void assignMines();
 };

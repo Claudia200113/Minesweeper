@@ -2,6 +2,7 @@
 #include "BoardLayout.hpp"
 #include <iostream>
 
+
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
@@ -22,17 +23,20 @@ void View::drawGrid(const BoardModel& model) {
 	float lineThickness = 0.5;
 	int leftB = BoardLayout::LEFT_PADDING;
 	int topB = BoardLayout::TOP_PADDING;
-	int cellS{0};
 	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
 
-	switch (model.diff) {
-	case model.Beginner || model.Intermediate:
+	switch (model.difficulty) {
+	case model.Beginner:
+		cellS = 400 / model.columns;
+		break;
+	case model.Intermediate:
 		cellS = 400 / model.columns;
 		break;
 	case model.Expert:
 		cellS = 600 / model.columns;
 		break;
 	}
+
 
 	BoardLayout::cellSize = cellS;
 

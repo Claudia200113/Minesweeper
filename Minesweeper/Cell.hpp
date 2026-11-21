@@ -9,6 +9,8 @@ public:
 
 	CellState getCellState() const;
 
+	void setAsMine();
+
 private:
 	
 	bool isMine {false};

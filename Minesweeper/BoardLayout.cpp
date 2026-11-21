@@ -2,7 +2,7 @@
 #include "Coordinates.hpp"
 #include <cassert> // assert() in cellRect()
 
-float BoardLayout::cellSize{0};
+float BoardLayout::cellSize{};
 
     //Returns: Returns rectangle shape.
     //Overview: Calculates the rectangle covering all cells.
@@ -15,8 +15,8 @@ float BoardLayout::cellSize{0};
     //Overview: Calculated rectangle for cell at zero-based position index.
     //Arguments: None
     Rectangle BoardLayout::cellRect(Coordinates coord) {
-        //Assert that the index is valid:
-        //assert(index >= 0 && index < BoardModel::columns);
+        //Assert that the coordinates are valid:
+        assert((coord.x >= 0 && coord.x < BoardModel::columns) && (coord.y >= 0 && coord.y < BoardModel::rows));
         return { LEFT_PADDING + coord.x * cellSize, TOP_PADDING + coord.y * cellSize, cellSize, cellSize };
     }
 
@@ -30,7 +30,7 @@ float BoardLayout::cellSize{0};
             //If inside the board, will check each individual cell. 
             for (int i{ 0 }; i < BoardModel::rows; i++) { //Rows
                 for (int j{ 0 }; j < BoardModel::columns; j++) { //Columns
-                    Coordinates coord { i,j };
+                    Coordinates coord { j,i };
                     Rectangle ib = cellRect(coord);
                     if (CheckCollisionPointRec(point, ib)) {
                         return coord;
