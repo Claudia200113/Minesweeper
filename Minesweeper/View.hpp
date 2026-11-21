@@ -23,6 +23,6 @@ private:
     
     void drawSingleCell(Cell::CellState state, int neighbors);
 
-    void debug();
+    void debug(const BoardModel& model);
 
 };

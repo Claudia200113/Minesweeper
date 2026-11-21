@@ -15,6 +15,7 @@ void View::draw(const BoardModel& model) {
 	DrawRectangleRounded(statsArea, 0.05, 8, ORANGE);
 	drawText(230, 40, "MINESWEEPER", 50, BLACK);
 	drawGrid(model);
+	debug(model);
 }
 
 
@@ -38,17 +39,12 @@ void View::drawGrid(const BoardModel& model) {
 	}
 
 
-	BoardLayout::cellSize = cellS;
-
+	BoardLayout::cellSize = cellS; //PREGUNTAR si esta bien definir esto aqui. No queria que el model conociera o asignara el tamano de ls cells,
+	// decidi definirlo en el view y luego asignarlo en el boardlayout.
 	for (int i { 0 };i < model.rows; i ++) { //Rows
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
 			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
 			DrawRectangleRec(r, GRAY);
-
-			if (model.board[j][i].getIsMine()) {
-				DrawRectangleRec(r, RED);
-			}
-
 			DrawRectangleLinesEx(r, lineThickness, BLACK);
 		}
 	}
@@ -61,6 +57,20 @@ void View::drawGrid(const BoardModel& model) {
 		DrawRectangleRec(r, YELLOW);
 	}
 
+}
+
+void View::debug(const BoardModel& model) {
+	int leftB = BoardLayout::LEFT_PADDING;
+	int topB = BoardLayout::TOP_PADDING;
+
+	for (int i{ 0 }; i < model.rows; i++) { //Rows
+		for (int j{ 0 }; j < model.columns; j++) { //Columns
+			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
+			if (model.board[i][j].getIsMine()) {
+				DrawRectangleRec(r, RED);
+			}
+		}
+	}
 }
 
 void View::drawSingleCell(Cell::CellState state, int neighbors) {

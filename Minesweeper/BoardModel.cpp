@@ -59,16 +59,15 @@ void BoardModel::assignMines(Coordinates& coords) {
 			continue;
 		} 
 
-		if (board[randomX][randomY].getIsMine()) {
-			continue;
+		if (board[randomY][randomX].getIsMine()) {
 			std::cout << "Mine already at: " << randomX << "," << randomY << "\n";
+			continue;
 		}
 		else {
-			board[randomX][randomY].setAsMine();
-			mineCount++;
+			board[randomY][randomX].setAsMine();
 			std::cout << "Mine at: " << randomX << "," << randomY << "\n";
-		}
-	
+			mineCount++;
+		}	
 	}
 
 	
