@@ -44,6 +44,11 @@ void View::drawGrid(const BoardModel& model) {
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
 			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
 			DrawRectangleRec(r, GRAY);
+
+			if (model.board[j][i].getIsMine()) {
+				DrawRectangleRec(r, RED);
+			}
+
 			DrawRectangleLinesEx(r, lineThickness, BLACK);
 		}
 	}

@@ -23,4 +23,6 @@ private:
     
     void drawSingleCell(Cell::CellState state, int neighbors);
 
+    void debug();
+
 };
