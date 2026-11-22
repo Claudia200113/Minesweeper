@@ -22,8 +22,5 @@ void Controller::handleInput(BoardModel& model) {
 		}		
 	}
 	
-	if (key == KEY_R) {
-		model.initializeBoard(BoardModel::Intermediate);
-		return;
-	}
+
 }
