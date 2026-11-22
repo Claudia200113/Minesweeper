@@ -104,8 +104,8 @@ void BoardModel::assignNeighbors() {
 void BoardModel::tryClick(const Coordinates& c) {
 	Cell& currentCell = board[c.y][c.x];
 	//COMENTARIOS
-	if (currentCell.getCellState() == Cell::CellState::Revealed) {
-		std::cout << "Already Revealed " << "\n";
+	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
+		std::cout << "Already Revealed/Flagged " << "\n";
 		return;
 	}
 	else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
@@ -116,6 +116,19 @@ void BoardModel::tryClick(const Coordinates& c) {
 		std::cout << "Lost, revelaing all mines " << "\n";
 		revealAllMines();
 		GameState::Lost;
+	}
+}
+
+void BoardModel::tryFlag(const Coordinates& c) {
+	Cell& currentCell = board[c.y][c.x];
+	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
+		currentCell.unrevealCell();
+		//return;
+	}
+	else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
+		currentCell.flagCell();
+		std::cout << "Flagged " << "\n";
+		flags++;
 	}
 }
 

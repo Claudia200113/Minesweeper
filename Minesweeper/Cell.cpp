@@ -25,3 +25,11 @@ void Cell::setNeighbors(int n) {
 void Cell::revealCell() {
 	state = CellState::Revealed;
 }
+
+void Cell::flagCell() {
+	state = CellState::Flagged;
+}
+
+void Cell::unrevealCell() {
+	state = CellState::Unrevealed;
+}

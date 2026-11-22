@@ -26,4 +26,6 @@ private:
     void drawInidividualCells(const BoardModel& model);
 
     void drawRevealedCells(const Coordinates& coords, const BoardModel& model);
+
+    void drawFlag(const Coordinates& coords);
 };

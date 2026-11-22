@@ -22,5 +22,15 @@ void Controller::handleInput(BoardModel& model) {
 		}		
 	}
 	
+	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
+		if (cellCoords != std::nullopt) {
+			if (!firstClick) {
+				model.assignMines(cellCoords.value());
+			}
+			firstClick = true;
+			model.tryFlag(cellCoords.value());
+		}
+	}
 
 }

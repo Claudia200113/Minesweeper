@@ -10,6 +10,7 @@ class BoardModel {
 public:
 	static int columns;
 	static int rows;
+	int flags;
 
 	static std::vector<std::vector<Cell>> board;
 
@@ -24,6 +25,8 @@ public:
 	void assignMines(const Coordinates&);
 
 	void tryClick(const Coordinates&);
+
+	void tryFlag(const Coordinates& c);
 
 	GameState getState() const;
 

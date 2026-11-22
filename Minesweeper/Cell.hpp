@@ -15,6 +15,10 @@ public:
 	
 	void revealCell();
 
+	void flagCell();
+
+	void unrevealCell();
+
 private:
 	
 	bool isMine {false};

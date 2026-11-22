@@ -56,6 +56,7 @@ void View::drawGrid(const BoardModel& model) {
 		//Retrieves the used cell and draws a yellow rectangle on it
 		Rectangle r = BoardLayout::cellRect(coords.value());
 		DrawRectangleRec(r, YELLOW);
+		DrawRectangleLinesEx(r, lineThickness, BLACK);
 	}
 
 }
@@ -140,7 +141,7 @@ void View::drawInidividualCells(const BoardModel& model) {
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
 			switch (model.board[i][j].getCellState()) {
 			case Cell::CellState::Flagged:
-				//TO DO: Draw a flag
+				drawFlag({j,i});
 				break;
 			case Cell::CellState::Unrevealed:
 
@@ -202,3 +203,10 @@ void View::drawRevealedCells(const Coordinates& coords, const BoardModel& model)
 	drawText(r.x + cellS / 3, r.y + cellS / 3, s, 20, c);
 }
 
+void View::drawFlag(const Coordinates& coords) {
+	Rectangle r = BoardLayout::cellRect(coords);
+	DrawRectangleRec(r, LIGHTGRAY);
+	DrawRectangleLinesEx(r, .5, BLACK);
+	DrawLine(r.x + cellS/3, r.y, r.x + cellS/3, r.y + cellS, BLACK);
+	DrawRectangleRec({r.x + cellS / 3, r.y, (float)cellS/2,(float)cellS / 2 }, RED);
+}
