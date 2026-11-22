@@ -7,9 +7,8 @@ void Controller::handleInput(BoardModel& model) {
 
 	//KeyBoard inputs
 	const int key = GetKeyPressed();
-	bool firstClick{false};
 
-	model.initializeBoard(BoardModel::Expert);
+	model.initializeBoard(BoardModel::Intermediate);
 
 	//Mouse inputs
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -19,7 +18,6 @@ void Controller::handleInput(BoardModel& model) {
 				model.assignMines(cellCoords.value());
 			}
 			firstClick = true;
-			std::cout << firstClick;
 		}		
 	}
 	

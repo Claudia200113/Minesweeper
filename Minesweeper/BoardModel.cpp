@@ -65,11 +65,33 @@ void BoardModel::assignMines(Coordinates& coords) {
 		}
 		else {
 			board[randomY][randomX].setAsMine();
+			//board[randomY][randomX].setNeighbors(-1);
 			std::cout << "Mine at: " << randomX << "," << randomY << "\n";
 			mineCount++;
 		}	
 	}
 
-	
+	assignNeighbors();
 }
 
+void BoardModel::assignNeighbors() {
+	//Loop going though the board
+	for (int i{ 0 }; i < rows; i++) { //Rows - Y
+		for (int j{ 0 }; j < columns; j++) { //Columns - X
+			//Loop going through neighbor cells. Assigns int neighbors to all cells, including mines.
+			for (int xOff = -1; xOff <= 1; xOff++) {
+				for (int yOff = -1; yOff <= 1; yOff++) {
+					int k = j + xOff;
+					int l = i + yOff;
+					//Makes sure that cells are inside the board. This applies for cells in the permiter.
+					if (k > -1 && k < columns && l > -1 && l < rows) {
+						if (board[l][k].getIsMine()) {
+							board[i][j].sumNeighbor();
+						}
+					}
+				}
+			}
+
+		}
+	}
+}

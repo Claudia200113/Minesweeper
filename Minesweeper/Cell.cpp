@@ -17,3 +17,7 @@ Cell::CellState Cell::getCellState() const {
 void Cell::setAsMine() {
 	isMine = true;
 }
+
+void Cell::sumNeighbor() {
+	neighbors++;
+}

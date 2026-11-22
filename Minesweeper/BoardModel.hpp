@@ -21,10 +21,10 @@ public:
 
 	void initializeBoard(Difficulty);
 
-
 	void assignMines(Coordinates&);
 
 private:
 
+	void assignNeighbors();
 
 };

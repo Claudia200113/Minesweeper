@@ -1,6 +1,7 @@
 #include "View.hpp"
 #include "BoardLayout.hpp"
 #include <iostream>
+#include "String"
 
 
 void View::draw(const BoardModel& model) {
@@ -62,6 +63,9 @@ void View::drawGrid(const BoardModel& model) {
 void View::debug(const BoardModel& model) {
 	int leftB = BoardLayout::LEFT_PADDING;
 	int topB = BoardLayout::TOP_PADDING;
+	int fontSize = 20;
+	Color c = BLACK;
+	std::string s{};
 
 	for (int i{ 0 }; i < model.rows; i++) { //Rows
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
@@ -69,6 +73,56 @@ void View::debug(const BoardModel& model) {
 			if (model.board[i][j].getIsMine()) {
 				DrawRectangleRec(r, RED);
 			}
+			else {
+				int neig = model.board[i][j].getNeighbors();	
+				switch (neig) {
+				case 0:
+					break;
+				case 1:
+					c = BLUE;
+					s = "1";
+					//DrawRectangleRec(r, BLUE);
+					break;
+				case 2:
+					c = LIME;
+					s = "2";
+					//DrawRectangleRec(r, LIME);
+					break;
+				case 3:
+					c = MAROON;
+					s = "3";
+					//DrawRectangleRec(r, MAROON);
+					break;
+				case 4:
+					c = DARKBLUE;
+					s = "4";
+					//DrawRectangleRec(r, DARKBLUE);
+					break;
+				case 5:
+					c = BROWN;
+					s = "5";
+					//DrawRectangleRec(r, BROWN);
+					break;
+				case 6:
+					c = SKYBLUE;
+					s = "6";
+					//DrawRectangleRec(r, SKYBLUE);
+					break;
+				case 7:
+					c = BLACK;
+					s = "7";
+					//DrawRectangleRec(r, BLACK);
+					break;
+				case 8:
+					c = GRAY;
+					s = "8";
+					//DrawRectangleRec(r, GRAY);
+					break;
+				}
+			}
+			drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
+			DrawRectangleLinesEx(r, .5, BLACK);
+
 		}
 	}
 }

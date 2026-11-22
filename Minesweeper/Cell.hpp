@@ -9,6 +9,8 @@ public:
 
 	CellState getCellState() const;
 
+	void sumNeighbor();
+
 	void setAsMine();
 
 private:
