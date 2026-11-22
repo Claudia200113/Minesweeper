@@ -9,9 +9,11 @@ public:
 
 	CellState getCellState() const;
 
-	void sumNeighbor();
+	void setNeighbors(int n);
 
 	void setAsMine();
+	
+	void revealCell();
 
 private:
 	

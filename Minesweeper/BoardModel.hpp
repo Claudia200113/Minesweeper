@@ -13,7 +13,7 @@ public:
 
 	static std::vector<std::vector<Cell>> board;
 
-	enum GameState {Won, Lost, Playing, Paused};
+	enum GameState {Won, Lost, Playing, Paused, Menu};
 
 	enum Difficulty { Beginner, Intermediate, Expert};
 
@@ -21,10 +21,17 @@ public:
 
 	void initializeBoard(Difficulty);
 
-	void assignMines(Coordinates&);
+	void assignMines(const Coordinates&);
+
+	void tryClick(const Coordinates&);
+
+	GameState getState() const;
 
 private:
+	
+	GameState state{ Playing };
 
 	void assignNeighbors();
 
+	void revealAllMines();
 };

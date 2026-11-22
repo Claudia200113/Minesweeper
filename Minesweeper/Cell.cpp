@@ -18,6 +18,10 @@ void Cell::setAsMine() {
 	isMine = true;
 }
 
-void Cell::sumNeighbor() {
-	neighbors++;
+void Cell::setNeighbors(int n) {
+	neighbors = n;
+}
+
+void Cell::revealCell() {
+	state = CellState::Revealed;
 }

@@ -3,6 +3,9 @@
 #include <iostream>
 #include "String"
 
+int leftB = BoardLayout::LEFT_PADDING;
+int topB = BoardLayout::TOP_PADDING;
+float lineThickness = 0.5;
 
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
@@ -10,21 +13,18 @@ void View::draw(const BoardModel& model) {
 	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130};
 
-
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
 	DrawRectangleRounded(playArea, 0.05, 8, BLUE);
 	DrawRectangleRounded(statsArea, 0.05, 8, ORANGE);
 	drawText(230, 40, "MINESWEEPER", 50, BLACK);
 	drawGrid(model);
-	debug(model);
+	drawInidividualCells(model);
+	//debug(model);
 }
 
 
 void View::drawGrid(const BoardModel& model) {
 	Vector2 mp = GetMousePosition();
-	float lineThickness = 0.5;
-	int leftB = BoardLayout::LEFT_PADDING;
-	int topB = BoardLayout::TOP_PADDING;
 	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
 
 	switch (model.difficulty) {
@@ -61,8 +61,8 @@ void View::drawGrid(const BoardModel& model) {
 }
 
 void View::debug(const BoardModel& model) {
-	int leftB = BoardLayout::LEFT_PADDING;
-	int topB = BoardLayout::TOP_PADDING;
+	//int leftB = BoardLayout::LEFT_PADDING;
+	//int topB = BoardLayout::TOP_PADDING;
 	int fontSize = 20;
 	Color c = BLACK;
 	std::string s{};
@@ -77,6 +77,8 @@ void View::debug(const BoardModel& model) {
 				int neig = model.board[i][j].getNeighbors();	
 				switch (neig) {
 				case 0:
+					c = WHITE;
+					s = "";
 					break;
 				case 1:
 					c = BLUE;
@@ -119,19 +121,84 @@ void View::debug(const BoardModel& model) {
 					//DrawRectangleRec(r, GRAY);
 					break;
 				}
+				drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
+				DrawRectangleLinesEx(r, lineThickness, BLACK);
 			}
-			drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
-			DrawRectangleLinesEx(r, .5, BLACK);
 
 		}
 	}
-}
-
-void View::drawSingleCell(Cell::CellState state, int neighbors) {
-
 }
 
 void View::drawText(const float& posX, const float& posY, const std::string text, const float& fontSize, const Color color) {
 	Font font = GetFontDefault();
 	DrawTextEx(font, text.c_str(), { posX, posY }, fontSize, 1.0f, color);
 }
+
+void View::drawInidividualCells(const BoardModel& model) {
+		
+	for (int i{ 0 }; i < model.rows; i++) { //Rows
+		for (int j{ 0 }; j < model.columns; j++) { //Columns
+			switch (model.board[i][j].getCellState()) {
+			case Cell::CellState::Flagged:
+				//TO DO: Draw a flag
+				break;
+			case Cell::CellState::Unrevealed:
+
+				break;
+			case Cell::CellState::Revealed:
+				drawRevealedCells({ j,i }, model);
+				break;
+			}
+		}
+	}	
+}
+
+void View::drawRevealedCells(const Coordinates& coords, const BoardModel& model) {
+	int neighbors = model.board[coords.y][coords.x].getNeighbors();
+	Rectangle r = BoardLayout::cellRect(coords);
+	Color c = BLACK;
+	std::string s{};
+	DrawRectangleRec(r, LIGHTGRAY);
+	DrawRectangleLinesEx(r, .5, BLACK);
+
+	switch (neighbors) {
+	case -1: //PREGUNTAR. Cuando se general las minas se les asigna -1 y aqui hago un switch pero no se si deberia estar asi.
+		//PREGUNTAR si deberia tener un game manager.
+		DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
+		break;
+	case 1:
+		c = BLUE;
+		s = "1";
+		break;
+	case 2:
+		c = LIME;
+		s = "2";
+		break;
+	case 3:
+		c = MAROON;
+		s = "3";
+		break;
+	case 4:
+		c = DARKBLUE;
+		s = "4";
+		break;
+	case 5:
+		c = BROWN;
+		s = "5";
+		break;
+	case 6:
+		c = SKYBLUE;
+		s = "6";
+		break;
+	case 7:
+		c = BLACK;
+		s = "7";
+		break;
+	case 8:
+		c = GRAY;
+		s = "8";
+		break;
+	}
+	drawText(r.x + cellS / 3, r.y + cellS / 3, s, 20, c);
+}
+

@@ -18,7 +18,12 @@ void Controller::handleInput(BoardModel& model) {
 				model.assignMines(cellCoords.value());
 			}
 			firstClick = true;
+			model.tryClick(cellCoords.value());
 		}		
 	}
 	
+	if (key == KEY_R) {
+		model.initializeBoard(BoardModel::Intermediate);
+		return;
+	}
 }

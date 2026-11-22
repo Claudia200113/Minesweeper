@@ -21,8 +21,9 @@ private:
 
     void drawText(const float& posX, const float& posY, const std::string text, const float& fontSize, const Color color);
     
-    void drawSingleCell(Cell::CellState state, int neighbors);
-
     void debug(const BoardModel& model);
 
+    void drawInidividualCells(const BoardModel& model);
+
+    void drawRevealedCells(const Coordinates& coords, const BoardModel& model);
 };
