@@ -5,7 +5,6 @@
 
 int leftB = BoardLayout::LEFT_PADDING;
 int topB = BoardLayout::TOP_PADDING;
-float lineThickness = 0.5;
 
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
@@ -53,7 +52,7 @@ void View::drawGrid(const BoardModel& model) {
 
 	//Draw highlighted cell
 	if (coords != std::nullopt) {
-		//Retrieves the used cell and draws a yellow rectangle on it
+		//Retrieves the used cell and draws a yellow square on it
 		Rectangle r = BoardLayout::cellRect(coords.value());
 		DrawRectangleRec(r, YELLOW);
 		DrawRectangleLinesEx(r, lineThickness, BLACK);
@@ -62,8 +61,6 @@ void View::drawGrid(const BoardModel& model) {
 }
 
 void View::debug(const BoardModel& model) {
-	//int leftB = BoardLayout::LEFT_PADDING;
-	//int topB = BoardLayout::TOP_PADDING;
 	int fontSize = 20;
 	Color c = BLACK;
 	std::string s{};
@@ -157,50 +154,15 @@ void View::drawInidividualCells(const BoardModel& model) {
 void View::drawRevealedCells(const Coordinates& coords, const BoardModel& model) {
 	int neighbors = model.board[coords.y][coords.x].getNeighbors();
 	Rectangle r = BoardLayout::cellRect(coords);
-	Color c = BLACK;
-	std::string s{};
 	DrawRectangleRec(r, LIGHTGRAY);
 	DrawRectangleLinesEx(r, .5, BLACK);
-
-	switch (neighbors) {
-	case -1: //PREGUNTAR. Cuando se general las minas se les asigna -1 y aqui hago un switch pero no se si deberia estar asi.
-		//PREGUNTAR si deberia tener un game manager.
+	
+	if (neighbors == -1) {
 		DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
-		break;
-	case 1:
-		c = BLUE;
-		s = "1";
-		break;
-	case 2:
-		c = LIME;
-		s = "2";
-		break;
-	case 3:
-		c = MAROON;
-		s = "3";
-		break;
-	case 4:
-		c = DARKBLUE;
-		s = "4";
-		break;
-	case 5:
-		c = BROWN;
-		s = "5";
-		break;
-	case 6:
-		c = SKYBLUE;
-		s = "6";
-		break;
-	case 7:
-		c = BLACK;
-		s = "7";
-		break;
-	case 8:
-		c = GRAY;
-		s = "8";
-		break;
 	}
-	drawText(r.x + cellS / 3, r.y + cellS / 3, s, 20, c);
+	else if (neighbors >= 1){
+		drawText(r.x + cellS / 3, r.y + cellS / 3, std::to_string(neighbors),20, numberColors[neighbors-1]);
+	}
 }
 
 void View::drawFlag(const Coordinates& coords) {
@@ -209,4 +171,8 @@ void View::drawFlag(const Coordinates& coords) {
 	DrawRectangleLinesEx(r, .5, BLACK);
 	DrawLine(r.x + cellS/3, r.y, r.x + cellS/3, r.y + cellS, BLACK);
 	DrawRectangleRec({r.x + cellS / 3, r.y, (float)cellS/2,(float)cellS / 2 }, RED);
+}
+
+void View::drawStats(const BoardModel& model) {
+
 }

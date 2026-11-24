@@ -17,6 +17,10 @@ public:
 private:
     int cellS{};
 
+    float lineThickness = 0.5;
+
+    std::vector<Color> numberColors{BLUE,LIME,MAROON,DARKBLUE,BROWN,SKYBLUE,BLACK,GRAY};
+
     void drawGrid(const BoardModel& model);
 
     void drawText(const float& posX, const float& posY, const std::string text, const float& fontSize, const Color color);
@@ -28,4 +32,6 @@ private:
     void drawRevealedCells(const Coordinates& coords, const BoardModel& model);
 
     void drawFlag(const Coordinates& coords);
+
+    void drawStats(const BoardModel& model);
 };

@@ -10,7 +10,8 @@ class BoardModel {
 public:
 	static int columns;
 	static int rows;
-	int flags;
+	int flags{0};
+	int mines{ 10 };
 
 	static std::vector<std::vector<Cell>> board;
 
@@ -37,4 +38,6 @@ private:
 	void assignNeighbors();
 
 	void revealAllMines();
+
+	void floodFill(const Coordinates& c);
 };

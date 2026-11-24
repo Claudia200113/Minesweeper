@@ -2,15 +2,14 @@
 #include "BoardLayout.hpp"
 #include <iostream>
 #include <random>
+#include <algorithm>
+#include <iterator>
 
 
 int BoardModel::columns{9};
 int BoardModel::rows{9};
-int mines{10};
 
 std::vector<std::vector <Cell>> BoardModel::board;
-
-
 
 void BoardModel::initializeBoard(BoardModel::Difficulty dif) {
 	difficulty = dif;
@@ -39,9 +38,20 @@ void BoardModel::initializeBoard(BoardModel::Difficulty dif) {
 	}
 }
 
-void BoardModel::assignMines(const Coordinates& coords) {
+void BoardModel::assignMines(const Coordinates& coords) { //TO DO: Add first click is always mine free
 
 	int mineCount{0};
+	std::vector<int> xNearPlayer;
+	std::vector<int> yNearPlayer;
+
+	for (int xOff = -1; xOff <= 1; xOff++) {
+		for (int yOff = -1; yOff <= 1; yOff++) {
+			int k = coords.x + xOff; //Columns
+			xNearPlayer.push_back(k);
+			int l = coords.y + yOff; //Rows
+			yNearPlayer.push_back(l);
+		}
+	}
 
 	while (mineCount < mines)
 	{
@@ -57,21 +67,29 @@ void BoardModel::assignMines(const Coordinates& coords) {
 		if (randomX == coords.x && randomY == coords.y) {
 			std::cout << "Mine was same as click at: " << randomX << "," << randomY << "\n";
 			continue;
-		} 
+		}
+
+		if (std::find(std::begin(xNearPlayer), std::end(xNearPlayer), randomX) != std::end(xNearPlayer)
+		&& std::find(std::begin(yNearPlayer), std::end(yNearPlayer), randomY) != std::end(yNearPlayer)) {
+			std::cout << "Mine close to player: " << randomX << "," << randomY << "\n";
+			continue;
+		}
 
 		if (board[randomY][randomX].getIsMine()) {
 			std::cout << "Mine already at: " << randomX << "," << randomY << "\n";
 			continue;
 		}
-		else {
-			board[randomY][randomX].setAsMine();
-			board[randomY][randomX].setNeighbors(-1);
-			std::cout << "Mine at: " << randomX << "," << randomY << "\n";
-			mineCount++;
-		}	
+		
+		board[randomY][randomX].setAsMine();
+		board[randomY][randomX].setNeighbors(-1);
+		std::cout << "Mine at: " << randomX << "," << randomY << "\n";
+		mineCount++;
+		
 	}
 
 	assignNeighbors();
+	xNearPlayer.clear();
+	yNearPlayer.clear();
 }
 
 void BoardModel::assignNeighbors() {
@@ -103,7 +121,6 @@ void BoardModel::assignNeighbors() {
 
 void BoardModel::tryClick(const Coordinates& c) {
 	Cell& currentCell = board[c.y][c.x];
-	//COMENTARIOS
 	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
 		std::cout << "Already Revealed/Flagged " << "\n";
 		return;
@@ -111,6 +128,7 @@ void BoardModel::tryClick(const Coordinates& c) {
 	else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
 		std::cout << "Revealed " << "\n";
 		currentCell.revealCell();
+		if(currentCell.getNeighbors() == 0) floodFill(c);
 	}
 	else if (currentCell.getIsMine()) {
 		std::cout << "Lost, revelaing all mines " << "\n";
@@ -123,7 +141,6 @@ void BoardModel::tryFlag(const Coordinates& c) {
 	Cell& currentCell = board[c.y][c.x];
 	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
 		currentCell.unrevealCell();
-		//return;
 	}
 	else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
 		currentCell.flagCell();
@@ -141,6 +158,24 @@ void BoardModel::revealAllMines() {
 		for (int j{ 0 }; j < columns; j++) { //Columns - X
 			if (board[i][j].getIsMine()) {
 				board[i][j].revealCell();
+			}
+		}
+	}
+}
+
+void BoardModel::floodFill(const Coordinates& c) {
+	for (int xOff = -1; xOff <= 1; xOff++) {
+		for (int yOff = -1; yOff <= 1; yOff++) {
+			int k = c.x + xOff; //Columns
+			int l = c.y + yOff; //Rows
+			//Makes sure that cells are inside the board. This applies for cells in the permiter.
+			if (k > -1 && k < columns && l > -1 && l < rows) {
+				if (!board[l][k].getIsMine() && board[l][k].getCellState() == Cell::CellState::Unrevealed) {
+					board[l][k].revealCell();
+					if (board[l][k].getNeighbors() == 0) {
+						floodFill({k,l});
+					}
+				}
 			}
 		}
 	}
