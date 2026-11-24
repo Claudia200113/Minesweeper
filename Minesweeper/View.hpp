@@ -11,7 +11,6 @@ public:
     static constexpr int windowW = 800;
     static constexpr int windowH = 800;
 
-
     void draw(const BoardModel& model);
 
 private:

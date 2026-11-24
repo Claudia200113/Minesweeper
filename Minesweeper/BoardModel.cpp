@@ -44,6 +44,7 @@ void BoardModel::assignMines(const Coordinates& coords) { //TO DO: Add first cli
 	std::vector<int> xNearPlayer;
 	std::vector<int> yNearPlayer;
 
+	//Stores the cells around the clicked cell so no mines are set. Ensures cascade on the first click always.
 	for (int xOff = -1; xOff <= 1; xOff++) {
 		for (int yOff = -1; yOff <= 1; yOff++) {
 			int k = coords.x + xOff; //Columns
@@ -120,40 +121,48 @@ void BoardModel::assignNeighbors() {
 }
 
 void BoardModel::tryClick(const Coordinates& c) {
-	Cell& currentCell = board[c.y][c.x];
-	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
-		std::cout << "Already Revealed/Flagged " << "\n";
-		return;
+	if(state == Playing){
+		Cell& currentCell = board[c.y][c.x];
+		if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
+			std::cout << "Already Revealed/Flagged " << "\n";
+			return;
+		}
+		else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
+			std::cout << "Revealed " << "\n";
+			currentCell.revealCell();
+			if(currentCell.getNeighbors() == 0) floodFill(c);
+		}
+		else if (currentCell.getIsMine()) {
+			std::cout << "Lost, revelaing all mines " << "\n";
+			lost();
+		}
 	}
-	else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
-		std::cout << "Revealed " << "\n";
-		currentCell.revealCell();
-		if(currentCell.getNeighbors() == 0) floodFill(c);
-	}
-	else if (currentCell.getIsMine()) {
-		std::cout << "Lost, revelaing all mines " << "\n";
-		revealAllMines();
-		GameState::Lost;
-	}
+
 }
 
 void BoardModel::tryFlag(const Coordinates& c) {
-	Cell& currentCell = board[c.y][c.x];
-	if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
-		currentCell.unrevealCell();
-	}
-	else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
-		currentCell.flagCell();
-		std::cout << "Flagged " << "\n";
-		flags++;
+	if (state == Playing) {
+		Cell& currentCell = board[c.y][c.x];
+		if (state == BoardModel::Playing) {
+			if (currentCell.getCellState() == Cell::CellState::Flagged) {
+				currentCell.unrevealCell();
+			}
+			else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
+				currentCell.flagCell();
+				std::cout << "Flagged " << "\n";
+				flags++;
+			}
+		}
 	}
 }
 
 BoardModel::GameState BoardModel::getState() const{
-	return GameState::Playing;
+	return state;
 }
 
-void BoardModel::revealAllMines() {
+void BoardModel::lost() {
+	state = Lost;
+	shouldRunTimer = false;
 	for (int i{ 0 }; i < rows; i++) { //Rows - Y
 		for (int j{ 0 }; j < columns; j++) { //Columns - X
 			if (board[i][j].getIsMine()) {
@@ -180,3 +189,8 @@ void BoardModel::floodFill(const Coordinates& c) {
 		}
 	}
 }
+
+void BoardModel::runTimer() {
+	if(shouldRunTimer) dt += GetFrameTime();
+}
+

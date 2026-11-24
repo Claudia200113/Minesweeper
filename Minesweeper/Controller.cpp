@@ -7,8 +7,9 @@ void Controller::handleInput(BoardModel& model) {
 
 	//KeyBoard inputs
 	const int key = GetKeyPressed();
+	model.runTimer();
 
-	model.initializeBoard(BoardModel::Intermediate);
+	model.initializeBoard(BoardModel::Beginner);
 
 	//Mouse inputs
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -16,6 +17,7 @@ void Controller::handleInput(BoardModel& model) {
 		if (cellCoords != std::nullopt) {
 			if (!firstClick) {
 				model.assignMines(cellCoords.value());
+				model.shouldRunTimer = true;
 			}
 			firstClick = true;
 			model.tryClick(cellCoords.value());
@@ -27,10 +29,14 @@ void Controller::handleInput(BoardModel& model) {
 		if (cellCoords != std::nullopt) {
 			if (!firstClick) {
 				model.assignMines(cellCoords.value());
+				model.shouldRunTimer = true;
 			}
 			firstClick = true;
 			model.tryFlag(cellCoords.value());
 		}
 	}
+
+	if (key == KEY_B) model.debugMode = true;
+	if(IsKeyReleased(KEY_B)) model.debugMode = false;
 
 }

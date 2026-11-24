@@ -6,11 +6,13 @@
 int leftB = BoardLayout::LEFT_PADDING;
 int topB = BoardLayout::TOP_PADDING;
 
+
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
 	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
-	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130};
+	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130 };
+
 
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
 	DrawRectangleRounded(playArea, 0.05, 8, BLUE);
@@ -18,7 +20,8 @@ void View::draw(const BoardModel& model) {
 	drawText(230, 40, "MINESWEEPER", 50, BLACK);
 	drawGrid(model);
 	drawInidividualCells(model);
-	//debug(model);
+	drawStats(model);
+	debug(model);
 }
 
 
@@ -39,8 +42,7 @@ void View::drawGrid(const BoardModel& model) {
 	}
 
 
-	BoardLayout::cellSize = cellS; //PREGUNTAR si esta bien definir esto aqui. No queria que el model conociera o asignara el tamano de ls cells,
-	// decidi definirlo en el view y luego asignarlo en el boardlayout.
+	BoardLayout::cellSize = cellS; 
 	for (int i { 0 };i < model.rows; i ++) { //Rows
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
 			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
@@ -51,78 +53,46 @@ void View::drawGrid(const BoardModel& model) {
 
 
 	//Draw highlighted cell
-	if (coords != std::nullopt) {
-		//Retrieves the used cell and draws a yellow square on it
-		Rectangle r = BoardLayout::cellRect(coords.value());
-		DrawRectangleRec(r, YELLOW);
-		DrawRectangleLinesEx(r, lineThickness, BLACK);
+	if (model.getState() == BoardModel::Playing) {
+		if (coords != std::nullopt) {
+			//Retrieves the used cell and draws a yellow square on it
+			Rectangle r = BoardLayout::cellRect(coords.value());
+			DrawRectangleRec(r, YELLOW);
+			DrawRectangleLinesEx(r, lineThickness, BLACK);
+		}
 	}
 
 }
 
 void View::debug(const BoardModel& model) {
-	int fontSize = 20;
-	Color c = BLACK;
-	std::string s{};
+	if (model.debugMode) {
 
-	for (int i{ 0 }; i < model.rows; i++) { //Rows
-		for (int j{ 0 }; j < model.columns; j++) { //Columns
-			Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
-			if (model.board[i][j].getIsMine()) {
-				DrawRectangleRec(r, RED);
-			}
-			else {
-				int neig = model.board[i][j].getNeighbors();	
-				switch (neig) {
-				case 0:
-					c = WHITE;
-					s = "";
-					break;
-				case 1:
-					c = BLUE;
-					s = "1";
-					//DrawRectangleRec(r, BLUE);
-					break;
-				case 2:
-					c = LIME;
-					s = "2";
-					//DrawRectangleRec(r, LIME);
-					break;
-				case 3:
-					c = MAROON;
-					s = "3";
-					//DrawRectangleRec(r, MAROON);
-					break;
-				case 4:
-					c = DARKBLUE;
-					s = "4";
-					//DrawRectangleRec(r, DARKBLUE);
-					break;
-				case 5:
-					c = BROWN;
-					s = "5";
-					//DrawRectangleRec(r, BROWN);
-					break;
-				case 6:
-					c = SKYBLUE;
-					s = "6";
-					//DrawRectangleRec(r, SKYBLUE);
-					break;
-				case 7:
-					c = BLACK;
-					s = "7";
-					//DrawRectangleRec(r, BLACK);
-					break;
-				case 8:
-					c = GRAY;
-					s = "8";
-					//DrawRectangleRec(r, GRAY);
-					break;
+		int fontSize = 20;
+		Color c = BLACK;
+		std::string s{};
+
+		for (int i{ 0 }; i < model.rows; i++) { //Rows
+			for (int j{ 0 }; j < model.columns; j++) { //Columns
+				Rectangle r{ j * cellS + leftB, i * cellS + topB, cellS, cellS };
+				if (model.board[i][j].getIsMine()) {
+					DrawRectangleRec(r, RED);
 				}
-				drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
-				DrawRectangleLinesEx(r, lineThickness, BLACK);
-			}
+				else {
+					drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
+					DrawRectangleLinesEx(r, lineThickness, BLACK);
+					int neighbors = model.board[i][j].getNeighbors();
+					DrawRectangleRec(r, LIGHTGRAY);
+					DrawRectangleLinesEx(r, .5, BLACK);
 
+					if (neighbors == -1) {
+						DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
+					}
+					else if (neighbors >= 1) {
+						drawText(r.x + cellS / 3, r.y + cellS / 3, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
+					}
+				}
+
+			}
 		}
 	}
 }
@@ -169,10 +139,20 @@ void View::drawFlag(const Coordinates& coords) {
 	Rectangle r = BoardLayout::cellRect(coords);
 	DrawRectangleRec(r, LIGHTGRAY);
 	DrawRectangleLinesEx(r, .5, BLACK);
-	DrawLine(r.x + cellS/3, r.y, r.x + cellS/3, r.y + cellS, BLACK);
-	DrawRectangleRec({r.x + cellS / 3, r.y, (float)cellS/2,(float)cellS / 2 }, RED);
+	DrawLine(r.x + cellS/3, r.y + cellS / 5, r.x + cellS/3, r.y + cellS, BLACK);
+	DrawRectangleRec({r.x + cellS / 3, r.y + cellS/5, (float)cellS/2,(float)cellS / 2 }, RED);
 }
 
 void View::drawStats(const BoardModel& model) {
+	//Draw Mine Counter
+	Coordinates mineCPos{ 95, windowH - 150 };
+	DrawCircle(mineCPos.x, mineCPos.y, 8, RED);
+	drawText(mineCPos.x + 15, mineCPos.y -10 , TextFormat("Mine Counter: %d", model.mines - model.flags), 20, BLACK);
+	//Draw Time Elapsed
+	Coordinates timerPos{ 95, windowH - 100 };
+	DrawCircle(timerPos.x, timerPos.y, 8, WHITE);
+	//DrawLine(timerPos.x, timerPos.y + model.dt, timerPos.x + model.dt, timerPos.y+4, BLACK); TO DO: Add lines to the clock 
+	drawText(timerPos.x + 15, timerPos.y-10, TextFormat("Time Elapsed: %.1f",model.dt), 20, BLACK);
 
+	//Set GameState
 }

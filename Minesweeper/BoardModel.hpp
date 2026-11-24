@@ -11,7 +11,11 @@ public:
 	static int columns;
 	static int rows;
 	int flags{0};
-	int mines{ 10 };
+	int mines{0};
+	bool shouldRunTimer{ false };
+	float dt{};
+
+	bool debugMode{false};
 
 	static std::vector<std::vector<Cell>> board;
 
@@ -31,13 +35,17 @@ public:
 
 	GameState getState() const;
 
+	void runTimer();
+
 private:
 	
+
 	GameState state{ Playing };
 
 	void assignNeighbors();
 
-	void revealAllMines();
+	void lost();
 
 	void floodFill(const Coordinates& c);
+
 };
