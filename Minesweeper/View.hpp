@@ -33,4 +33,6 @@ private:
     void drawFlag(const Coordinates& coords);
 
     void drawStats(const BoardModel& model);
+
+    void drawState(const BoardModel& model);
 };

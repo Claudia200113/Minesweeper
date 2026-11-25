@@ -13,7 +13,10 @@ public:
 	int flags{0};
 	int mines{0};
 	bool shouldRunTimer{ false };
-	float dt{};
+	float dt{0};
+	int leftClick{ 0 };
+	int rightClick{ 0 };
+
 
 	bool debugMode{false};
 
@@ -38,13 +41,16 @@ public:
 	void runTimer();
 
 private:
-	
+
+	int clearedCells{0};
 
 	GameState state{ Playing };
 
 	void assignNeighbors();
 
 	void lost();
+
+	void won();
 
 	void floodFill(const Coordinates& c);
 

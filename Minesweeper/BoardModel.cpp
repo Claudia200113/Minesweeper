@@ -81,6 +81,8 @@ void BoardModel::assignMines(const Coordinates& coords) { //TO DO: Add first cli
 			continue;
 		}
 		
+	
+
 		board[randomY][randomX].setAsMine();
 		board[randomY][randomX].setNeighbors(-1);
 		std::cout << "Mine at: " << randomX << "," << randomY << "\n";
@@ -130,12 +132,14 @@ void BoardModel::tryClick(const Coordinates& c) {
 		else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
 			std::cout << "Revealed " << "\n";
 			currentCell.revealCell();
+			clearedCells++;
 			if(currentCell.getNeighbors() == 0) floodFill(c);
 		}
 		else if (currentCell.getIsMine()) {
 			std::cout << "Lost, revelaing all mines " << "\n";
 			lost();
 		}
+		won();
 	}
 
 }
@@ -172,6 +176,15 @@ void BoardModel::lost() {
 	}
 }
 
+void BoardModel::won() {
+	if (clearedCells + mines == rows * columns) {
+		state = Won;
+		shouldRunTimer = false;
+	}
+
+
+}
+
 void BoardModel::floodFill(const Coordinates& c) {
 	for (int xOff = -1; xOff <= 1; xOff++) {
 		for (int yOff = -1; yOff <= 1; yOff++) {
@@ -181,6 +194,7 @@ void BoardModel::floodFill(const Coordinates& c) {
 			if (k > -1 && k < columns && l > -1 && l < rows) {
 				if (!board[l][k].getIsMine() && board[l][k].getCellState() == Cell::CellState::Unrevealed) {
 					board[l][k].revealCell();
+					clearedCells++;
 					if (board[l][k].getNeighbors() == 0) {
 						floodFill({k,l});
 					}

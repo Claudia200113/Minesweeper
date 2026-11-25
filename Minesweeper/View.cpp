@@ -21,6 +21,7 @@ void View::draw(const BoardModel& model) {
 	drawGrid(model);
 	drawInidividualCells(model);
 	drawStats(model);
+	drawState(model);
 	debug(model);
 }
 
@@ -131,7 +132,8 @@ void View::drawRevealedCells(const Coordinates& coords, const BoardModel& model)
 		DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
 	}
 	else if (neighbors >= 1){
-		drawText(r.x + cellS / 3, r.y + cellS / 3, std::to_string(neighbors),20, numberColors[neighbors-1]);
+		//TO DO: Center text so it looks nice
+		drawText(r.x + cellS / 4, r.y + cellS / 8, std::to_string(neighbors),20, numberColors[neighbors-1]);
 	}
 }
 
@@ -153,6 +155,27 @@ void View::drawStats(const BoardModel& model) {
 	DrawCircle(timerPos.x, timerPos.y, 8, WHITE);
 	//DrawLine(timerPos.x, timerPos.y + model.dt, timerPos.x + model.dt, timerPos.y+4, BLACK); TO DO: Add lines to the clock 
 	drawText(timerPos.x + 15, timerPos.y-10, TextFormat("Time Elapsed: %.1f",model.dt), 20, BLACK);
+	
+	
+}
 
+void View::drawState(const BoardModel& model) {
 	//Set GameState
+	Coordinates cMessage{windowW - 230, 150};
+	if (model.difficulty == model.Expert) {
+		cMessage.x = 105;
+		cMessage.y = windowH - 310;
+	}
+
+	switch (model.getState()) {
+	case model.Playing:
+		drawText(cMessage.x, cMessage.y, "Reveal a cell!", 22, BLACK);
+		break;
+	case model.Lost:
+		drawText(cMessage.x, cMessage.y, "YOU LOST! :(", 22, BLACK);
+		break;
+	case model.Won:
+		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
+		break;
+	}
 }
