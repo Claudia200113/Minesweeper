@@ -14,8 +14,8 @@ public:
 	int mines{0};
 	bool shouldRunTimer{ false };
 	float dt{0};
-	int leftClick{ 0 };
-	int rightClick{ 0 };
+	int leftClicks{ 0 };
+	int rightClicks{ 0 };
 
 
 	bool debugMode{false};
@@ -39,6 +39,8 @@ public:
 	GameState getState() const;
 
 	void runTimer();
+
+	void resetBoard();
 
 private:
 

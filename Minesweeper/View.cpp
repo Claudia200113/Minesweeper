@@ -161,7 +161,7 @@ void View::drawStats(const BoardModel& model) {
 
 void View::drawState(const BoardModel& model) {
 	//Set GameState
-	Coordinates cMessage{windowW - 230, 150};
+	Coordinates cMessage{windowW - 260, 150};
 	if (model.difficulty == model.Expert) {
 		cMessage.x = 105;
 		cMessage.y = windowH - 310;
@@ -176,6 +176,8 @@ void View::drawState(const BoardModel& model) {
 		break;
 	case model.Won:
 		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
+		drawText(cMessage.x, cMessage.y + 40, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
+		drawText(cMessage.x, cMessage.y + 80, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
 		break;
 	}
 }

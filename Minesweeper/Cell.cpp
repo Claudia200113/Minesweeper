@@ -23,13 +23,19 @@ void Cell::setNeighbors(int n) {
 }
 
 void Cell::revealCell() {
-	state = CellState::Revealed;
+	state = Revealed;
 }
 
 void Cell::flagCell() {
-	state = CellState::Flagged;
+	state = Flagged;
 }
 
 void Cell::unrevealCell() {
-	state = CellState::Unrevealed;
+	state = Unrevealed;
+}
+
+void Cell::resetCell() {
+	state = Unrevealed;
+	neighbors = 0;
+	isMine = false;
 }

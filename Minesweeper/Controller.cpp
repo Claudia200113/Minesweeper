@@ -9,7 +9,7 @@ void Controller::handleInput(BoardModel& model) {
 	const int key = GetKeyPressed();
 	model.runTimer();
 
-	model.initializeBoard(BoardModel::Intermediate);
+	model.initializeBoard(BoardModel::Beginner);
 
 	//Mouse inputs
 	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -39,4 +39,8 @@ void Controller::handleInput(BoardModel& model) {
 	if (key == KEY_B) model.debugMode = true;
 	if(IsKeyReleased(KEY_B)) model.debugMode = false;
 
+	if (key == KEY_R) {
+		firstClick = false;
+		model.resetBoard();
+	}
 }

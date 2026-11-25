@@ -1,7 +1,7 @@
 #pragma once
 class Cell {
 public:
-	enum class CellState { Flagged, Unrevealed, Revealed};
+	enum CellState { Flagged, Unrevealed, Revealed};
 
 	bool getIsMine() const;
 
@@ -19,11 +19,13 @@ public:
 
 	void unrevealCell();
 
+	void resetCell();
+
 private:
 	
 	bool isMine {false};
 
 	int neighbors {0};
 
-	CellState state {CellState::Unrevealed};
+	CellState state {Unrevealed};
 };

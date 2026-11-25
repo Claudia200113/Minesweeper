@@ -124,6 +124,7 @@ void BoardModel::assignNeighbors() {
 
 void BoardModel::tryClick(const Coordinates& c) {
 	if(state == Playing){
+		leftClicks++;
 		Cell& currentCell = board[c.y][c.x];
 		if (currentCell.getCellState() == Cell::CellState::Revealed || currentCell.getCellState() == Cell::CellState::Flagged) {
 			std::cout << "Already Revealed/Flagged " << "\n";
@@ -136,7 +137,7 @@ void BoardModel::tryClick(const Coordinates& c) {
 			if(currentCell.getNeighbors() == 0) floodFill(c);
 		}
 		else if (currentCell.getIsMine()) {
-			std::cout << "Lost, revelaing all mines " << "\n";
+			std::cout << "Lost, revealing all mines " << "\n";
 			lost();
 		}
 		won();
@@ -148,6 +149,7 @@ void BoardModel::tryFlag(const Coordinates& c) {
 	if (state == Playing) {
 		Cell& currentCell = board[c.y][c.x];
 		if (state == BoardModel::Playing) {
+			rightClicks++;
 			if (currentCell.getCellState() == Cell::CellState::Flagged) {
 				currentCell.unrevealCell();
 			}
@@ -208,3 +210,17 @@ void BoardModel::runTimer() {
 	if(shouldRunTimer) dt += GetFrameTime();
 }
 
+void BoardModel::resetBoard() {
+	shouldRunTimer = false;
+	clearedCells = 0;
+	dt = 0;
+	flags = 0;
+	rightClicks = 0;
+	leftClicks = 0;
+	state = Playing;
+	for (int i{ 0 }; i < rows; i++) { //Rows - Y
+		for (int j{ 0 }; j < columns; j++) { //Columns - X
+			board[i][j].resetCell();
+		}
+	}
+}
