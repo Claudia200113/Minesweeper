@@ -3,8 +3,6 @@
 #include <iostream>
 #include "String"
 
-int leftB = BoardLayout::LEFT_PADDING;
-int topB = BoardLayout::TOP_PADDING;
 
 
 void View::draw(const BoardModel& model) {
@@ -15,7 +13,9 @@ void View::draw(const BoardModel& model) {
 
 
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
+	DrawRectangleRounded({playArea.x - 8, playArea.y - 8, playArea.width +16, playArea.height + 16}, 0.05, 8, DARKBLUE);
 	DrawRectangleRounded(playArea, 0.05, 8, BLUE);
+	DrawRectangleRounded({ statsArea.x - 5, statsArea.y - 5, statsArea.width + 10, statsArea.height + 10 }, 0.05, 8, MAROON);
 	DrawRectangleRounded(statsArea, 0.05, 8, ORANGE);
 	drawText(230, 40, "MINESWEEPER", 50, BLACK);
 	drawGrid(model);
@@ -170,14 +170,23 @@ void View::drawState(const BoardModel& model) {
 	switch (model.getState()) {
 	case model.Playing:
 		drawText(cMessage.x, cMessage.y, "Reveal a cell!", 22, BLACK);
+		//Draw Smiley Face Button
+		DrawRectangleRec({ (float)cMessage.x + 40, (float)cMessage.y + 45, 60,60 }, DARKGRAY);
+		DrawRectangleRec({(float)cMessage.x + 45, (float)cMessage.y + 50, 50,50}, GRAY);
 		break;
 	case model.Lost:
 		drawText(cMessage.x, cMessage.y, "YOU LOST! :(", 22, BLACK);
 		break;
 	case model.Won:
+		//TO DO: Add screen shake and fireworks
+		winningCelebration();
 		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
 		drawText(cMessage.x, cMessage.y + 40, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
 		drawText(cMessage.x, cMessage.y + 80, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
 		break;
 	}
+}
+
+void View::winningCelebration() {
+
 }

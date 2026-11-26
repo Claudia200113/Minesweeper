@@ -20,6 +20,9 @@ private:
 
     std::vector<Color> numberColors{BLUE,LIME,MAROON,DARKBLUE,BROWN,SKYBLUE,BLACK,GRAY};
 
+    int leftB = BoardLayout::BOARD_LEFT_PADDING;
+    int topB = BoardLayout::BOARD_TOP_PADDING;
+
     void drawGrid(const BoardModel& model);
 
     void drawText(const float& posX, const float& posY, const std::string text, const float& fontSize, const Color color);
@@ -35,4 +38,6 @@ private:
     void drawStats(const BoardModel& model);
 
     void drawState(const BoardModel& model);
+
+    void winningCelebration();
 };

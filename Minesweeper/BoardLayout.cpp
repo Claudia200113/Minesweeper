@@ -8,7 +8,7 @@ float BoardLayout::cellSize{};
     //Overview: Calculates the rectangle covering all cells.
     //Arguments: None
     Rectangle BoardLayout::board() {
-       return { LEFT_PADDING, TOP_PADDING, BoardModel::columns * cellSize, BoardModel::rows * cellSize };
+       return { BOARD_LEFT_PADDING, BOARD_TOP_PADDING, BoardModel::columns * cellSize, BoardModel::rows * cellSize };
     }
 
     //Returns: Returns rectangle shape.
@@ -17,7 +17,7 @@ float BoardLayout::cellSize{};
     Rectangle BoardLayout::cellRect(Coordinates coord) {
         //Assert that the coordinates are valid:
         assert((coord.x >= 0 && coord.x < BoardModel::columns) && (coord.y >= 0 && coord.y < BoardModel::rows));
-        return { LEFT_PADDING + coord.x * cellSize, TOP_PADDING + coord.y * cellSize, cellSize, cellSize };
+        return { BOARD_LEFT_PADDING + coord.x * cellSize, BOARD_TOP_PADDING + coord.y * cellSize, cellSize, cellSize };
     }
 
     //Returns: Returns optional int if cell is valid.
@@ -43,3 +43,14 @@ float BoardLayout::cellSize{};
             return std::nullopt;
         }
     }
+
+    std::optional<bool> BoardLayout::CheckButtonPressed(Vector2 mousePos, Rectangle buttonPos) {      
+        if (CheckCollisionPointRec(mousePos, buttonPos)) {
+            return true;
+        } else {
+            // Return nullopt only when the point is off the board.
+            return std::nullopt;
+        }
+    }
+
+    
