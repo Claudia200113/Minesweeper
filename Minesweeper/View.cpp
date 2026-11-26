@@ -1,16 +1,15 @@
 #include "View.hpp"
 #include "BoardLayout.hpp"
+#include "ButtonsLayout.hpp"
 #include <iostream>
 #include "String"
-
-
 
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
 	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130 };
-
+	
 
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
 	DrawRectangleRounded({playArea.x - 8, playArea.y - 8, playArea.width +16, playArea.height + 16}, 0.05, 8, DARKBLUE);
@@ -21,7 +20,7 @@ void View::draw(const BoardModel& model) {
 	drawGrid(model);
 	drawInidividualCells(model);
 	drawStats(model);
-	drawState(model);
+	drawStateReset(model);
 	debug(model);
 }
 
@@ -115,26 +114,22 @@ void View::drawInidividualCells(const BoardModel& model) {
 
 				break;
 			case Cell::CellState::Revealed:
-				drawRevealedCells({ j,i }, model);
+				int neighbors = model.board[i][j].getNeighbors();
+				Rectangle r = BoardLayout::cellRect({j,i});
+				DrawRectangleRec(r, LIGHTGRAY);
+				DrawRectangleLinesEx(r, .5, BLACK);
+
+				if (neighbors == -1) {
+					DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
+				}
+				else if (neighbors >= 1) {
+					//TO DO: Center text so it looks nice
+					drawText(r.x + cellS / 2.5, r.y + cellS / 4, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
+				}
 				break;
 			}
 		}
 	}	
-}
-
-void View::drawRevealedCells(const Coordinates& coords, const BoardModel& model) {
-	int neighbors = model.board[coords.y][coords.x].getNeighbors();
-	Rectangle r = BoardLayout::cellRect(coords);
-	DrawRectangleRec(r, LIGHTGRAY);
-	DrawRectangleLinesEx(r, .5, BLACK);
-	
-	if (neighbors == -1) {
-		DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
-	}
-	else if (neighbors >= 1){
-		//TO DO: Center text so it looks nice
-		drawText(r.x + cellS / 4, r.y + cellS / 8, std::to_string(neighbors),20, numberColors[neighbors-1]);
-	}
 }
 
 void View::drawFlag(const Coordinates& coords) {
@@ -159,34 +154,69 @@ void View::drawStats(const BoardModel& model) {
 	
 }
 
-void View::drawState(const BoardModel& model) {
-	//Set GameState
+void View::drawStateReset(const BoardModel& model) {
+	//Works with the button layout, sets reset button pos
+	Vector2 mp = GetMousePosition();
+	float imageScale{0.2f};
 	Coordinates cMessage{windowW - 260, 150};
 	if (model.difficulty == model.Expert) {
 		cMessage.x = 105;
 		cMessage.y = windowH - 310;
 	}
+	//Creates reset button
+	Rectangle resetB = { (float)cMessage.x + 45, (float)cMessage.y + 50, 50,50 };
+	ButtonsLayout::resetButton = resetB;
+
+	Vector2 imagePos{ resetB.x + resetB.width/5, resetB.y + resetB.height / 5 };
+	int index = ButtonsLayout::buttonAt(mp);
+	//Draw Smiley Face Button
+	DrawRectangleRec({ (float)cMessage.x + 40, (float)cMessage.y + 45, 60,60 }, DARKGRAY);
+	DrawRectangleRec(resetB, GRAY);
 
 	switch (model.getState()) {
 	case model.Playing:
 		drawText(cMessage.x, cMessage.y, "Reveal a cell!", 22, BLACK);
-		//Draw Smiley Face Button
-		DrawRectangleRec({ (float)cMessage.x + 40, (float)cMessage.y + 45, 60,60 }, DARKGRAY);
-		DrawRectangleRec({(float)cMessage.x + 45, (float)cMessage.y + 50, 50,50}, GRAY);
+		if (ButtonsLayout::clicking) {
+			DrawTextureEx(clickingFace, imagePos, 0, imageScale, WHITE);
+
+		}else{
+			DrawTextureEx(playingFace, imagePos, 0, imageScale, WHITE);
+
+		}
 		break;
 	case model.Lost:
 		drawText(cMessage.x, cMessage.y, "YOU LOST! :(", 22, BLACK);
+		DrawTextureEx(lostFace, imagePos, 0, imageScale,WHITE);
 		break;
 	case model.Won:
 		//TO DO: Add screen shake and fireworks
 		winningCelebration();
+		DrawTextureEx(wonFace, imagePos, 0, imageScale, WHITE);
 		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
-		drawText(cMessage.x, cMessage.y + 40, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
-		drawText(cMessage.x, cMessage.y + 80, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
+		drawText(cMessage.x, cMessage.y + 80, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
+		drawText(cMessage.x, cMessage.y + 120, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
 		break;
 	}
+
+	//Draws a yellow rec on top of the reset button
+	if (index == 1) DrawRectangleRec(resetB, { 255,251,0,80});
 }
 
 void View::winningCelebration() {
 
+}
+
+void View::unloadTextures() {
+	UnloadTexture(wonFace);
+	UnloadTexture(clickingFace);
+	UnloadTexture(lostFace);
+	UnloadTexture(playingFace);
+}
+
+void View::loadTextures() {
+	View::wonFace = LoadTexture("../media/sunglasses.png");
+	View::clickingFace = LoadTexture("../media/scream.png");
+	View::lostFace = LoadTexture("../media/dizzy_face.png");
+	View::playingFace = LoadTexture("../media/no_mouth.png");
+	
 }

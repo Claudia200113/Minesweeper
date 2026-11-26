@@ -9,11 +9,12 @@ int main()
 {
     BoardModel model;
     Controller controller;
+    View view;
 
     {   
-        View view;
         InitWindow(view.windowW, view.windowH, "Ultimate Minesweeper");
         SetTargetFPS(60);
+        view.loadTextures();
 
         while (!WindowShouldClose()) {
             controller.handleInput(model);
@@ -24,6 +25,7 @@ int main()
         }
     } 
 
+    view.unloadTextures();
     CloseWindow();
     return 0;
 }

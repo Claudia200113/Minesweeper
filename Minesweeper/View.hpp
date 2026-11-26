@@ -13,11 +13,20 @@ public:
 
     void draw(const BoardModel& model);
 
+    void loadTextures();
+
+    void unloadTextures();
+
 private:
     int cellS{};
 
     float lineThickness = 0.5;
 
+    Texture wonFace{};
+    Texture clickingFace{};
+    Texture lostFace{};
+    Texture playingFace{};
+    
     std::vector<Color> numberColors{BLUE,LIME,MAROON,DARKBLUE,BROWN,SKYBLUE,BLACK,GRAY};
 
     int leftB = BoardLayout::BOARD_LEFT_PADDING;
@@ -31,13 +40,12 @@ private:
 
     void drawInidividualCells(const BoardModel& model);
 
-    void drawRevealedCells(const Coordinates& coords, const BoardModel& model);
-
     void drawFlag(const Coordinates& coords);
 
     void drawStats(const BoardModel& model);
 
-    void drawState(const BoardModel& model);
+    void drawStateReset(const BoardModel& model);
 
     void winningCelebration();
+
 };

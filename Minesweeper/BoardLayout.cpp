@@ -44,13 +44,4 @@ float BoardLayout::cellSize{};
         }
     }
 
-    std::optional<bool> BoardLayout::CheckButtonPressed(Vector2 mousePos, Rectangle buttonPos) {      
-        if (CheckCollisionPointRec(mousePos, buttonPos)) {
-            return true;
-        } else {
-            // Return nullopt only when the point is off the board.
-            return std::nullopt;
-        }
-    }
-
     

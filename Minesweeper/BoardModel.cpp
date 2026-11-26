@@ -44,7 +44,7 @@ void BoardModel::assignMines(const Coordinates& coords) { //TO DO: Add first cli
 	std::vector<int> xNearPlayer;
 	std::vector<int> yNearPlayer;
 
-	//Stores the cells around the clicked cell so no mines are set. Ensures cascade on the first click always.
+	//Stores the cells around the clicked cell so no mines are set. Ensures cascade on the first click.
 	for (int xOff = -1; xOff <= 1; xOff++) {
 		for (int yOff = -1; yOff <= 1; yOff++) {
 			int k = coords.x + xOff; //Columns

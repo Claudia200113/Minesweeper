@@ -1,6 +1,7 @@
 #include "Controller.hpp"
 #include "raylib.h"
 #include "BoardLayout.hpp"
+#include "ButtonsLayout.hpp"
 #include <iostream>
 
 void Controller::handleInput(BoardModel& model) {
@@ -12,8 +13,10 @@ void Controller::handleInput(BoardModel& model) {
 	model.initializeBoard(BoardModel::Beginner);
 
 	//Mouse inputs
-	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
+		bool isResetButton = ButtonsLayout::buttonAt(GetMousePosition());
+
 		if (cellCoords != std::nullopt) {
 			if (!firstClick) {
 				model.assignMines(cellCoords.value());
@@ -21,7 +24,13 @@ void Controller::handleInput(BoardModel& model) {
 			}
 			firstClick = true;
 			model.tryClick(cellCoords.value());
+			ButtonsLayout::clicking = false;
 		}		
+
+		if (isResetButton) {
+			firstClick = false;
+			model.resetBoard();
+		}
 	}
 	
 	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
@@ -36,9 +45,20 @@ void Controller::handleInput(BoardModel& model) {
 		}
 	}
 
+	//Debug Key
 	if (key == KEY_B) model.debugMode = true;
 	if(IsKeyReleased(KEY_B)) model.debugMode = false;
+	//Used to set emoji faces when playing
+	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 
+		if (cellCoords != std::nullopt) {
+			ButtonsLayout::clicking = true;
+		}
+	}
+
+
+	//Reset Game
 	if (key == KEY_R) {
 		firstClick = false;
 		model.resetBoard();
