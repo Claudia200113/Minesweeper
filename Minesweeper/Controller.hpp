@@ -6,6 +6,7 @@ public:
 	void handleInput(BoardModel& model);
 
 private:
+
 	bool firstClick{ false };
 
 };

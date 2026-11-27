@@ -10,11 +10,11 @@ void Controller::handleInput(BoardModel& model) {
 	const int key = GetKeyPressed();
 	model.runTimer();
 
-	model.initializeBoard(BoardModel::Beginner);
+	model.initializeBoard(BoardModel::Intermediate);
+	std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 
 	//Mouse inputs
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 		bool isResetButton = ButtonsLayout::buttonAt(GetMousePosition());
 
 		if (cellCoords != std::nullopt) {
@@ -34,7 +34,6 @@ void Controller::handleInput(BoardModel& model) {
 	}
 	
 	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 		if (cellCoords != std::nullopt) {
 			if (!firstClick) {
 				model.assignMines(cellCoords.value());
@@ -45,22 +44,29 @@ void Controller::handleInput(BoardModel& model) {
 		}
 	}
 
+	if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)) {
+		if (cellCoords != std::nullopt) {
+			if (firstClick) {
+				model.tryChording(cellCoords.value());
+			}
+			ButtonsLayout::clicking = false;
+		}
+	}
+
 	//Debug Key
 	if (key == KEY_B) model.debugMode = true;
 	if(IsKeyReleased(KEY_B)) model.debugMode = false;
 	//Used to set emoji faces when playing
-	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
-
-		if (cellCoords != std::nullopt) {
-			ButtonsLayout::clicking = true;
-		}
-	}
+	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) if (cellCoords != std::nullopt) ButtonsLayout::clicking = true;
+	if (IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) if (cellCoords != std::nullopt) ButtonsLayout::clicking = true;
+		
 
 
-	//Reset Game
+	//----------------------- KEYBOARD
+	//
 	if (key == KEY_R) {
 		firstClick = false;
 		model.resetBoard();
 	}
+
 }

@@ -81,14 +81,15 @@ void View::debug(const BoardModel& model) {
 					drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
 					DrawRectangleLinesEx(r, lineThickness, BLACK);
 					int neighbors = model.board[i][j].getNeighbors();
-					DrawRectangleRec(r, LIGHTGRAY);
+					//DrawRectangleRec(r, LIGHTGRAY);
 					DrawRectangleLinesEx(r, .5, BLACK);
 
 					if (neighbors == -1) {
 						DrawCircle(r.x + cellS / 2, r.y + cellS / 2, 5, RED);
 					}
 					else if (neighbors >= 1) {
-						drawText(r.x + cellS / 3, r.y + cellS / 3, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
+						drawText(r.x + cellS / 2.5, r.y + cellS / 4, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
+
 					}
 				}
 

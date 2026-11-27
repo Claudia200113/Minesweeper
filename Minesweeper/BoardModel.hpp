@@ -17,7 +17,6 @@ public:
 	int leftClicks{ 0 };
 	int rightClicks{ 0 };
 
-
 	bool debugMode{false};
 
 	static std::vector<std::vector<Cell>> board;
@@ -35,6 +34,8 @@ public:
 	void tryClick(const Coordinates&);
 
 	void tryFlag(const Coordinates& c);
+
+	void tryChording(const Coordinates& c);
 
 	GameState getState() const;
 
