@@ -50,7 +50,7 @@ private:
 
 	void assignNeighbors();
 
-	void lost();
+	void lost(const Coordinates& c);
 
 	void won();
 

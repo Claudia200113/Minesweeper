@@ -38,4 +38,5 @@ void Cell::resetCell() {
 	state = Unrevealed;
 	neighbors = 0;
 	isMine = false;
+	highlight = false;
 }

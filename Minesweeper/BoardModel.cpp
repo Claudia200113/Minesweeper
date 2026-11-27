@@ -138,7 +138,7 @@ void BoardModel::tryClick(const Coordinates& c) {
 		}
 		else if (currentCell.getIsMine()) {
 			std::cout << "Lost, revealing all mines " << "\n";
-			lost();
+			lost(c);
 		}
 		won();
 	}
@@ -166,22 +166,38 @@ BoardModel::GameState BoardModel::getState() const{
 	return state;
 }
 
-void BoardModel::lost() {
+void BoardModel::lost(const Coordinates& c) {
 	state = Lost;
 	shouldRunTimer = false;
+	//Highlights clicked cell
 	for (int i{ 0 }; i < rows; i++) { //Rows - Y
 		for (int j{ 0 }; j < columns; j++) { //Columns - X
+
+			//Reveals all cells
 			if (board[i][j].getIsMine()) {
 				board[i][j].revealCell();
 			}
+
+			//Highlights wrongly flagged cells
+			if (!board[i][j].getIsMine() && board[i][j].getCellState() == Cell::Flagged) {
+				board[i][j].highlight = true;
+			}
 		}
 	}
+	board[c.y][c.x].highlight = true;
 }
 
 void BoardModel::won() {
 	if (clearedCells + mines == rows * columns) {
 		state = Won;
 		shouldRunTimer = false;
+		for (int i{ 0 }; i < rows; i++) { //Rows - Y
+			for (int j{ 0 }; j < columns; j++) { //Columns - X
+				if (board[i][j].getIsMine() && board[i][j].getCellState() == Cell::Unrevealed) {
+					board[i][j].flagCell();
+				}
+			}
+		}
 	}
 
 

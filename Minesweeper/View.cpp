@@ -106,16 +106,18 @@ void View::drawInidividualCells(const BoardModel& model) {
 		
 	for (int i{ 0 }; i < model.rows; i++) { //Rows
 		for (int j{ 0 }; j < model.columns; j++) { //Columns
+
+			Rectangle r = BoardLayout::cellRect({ j,i });
 			switch (model.board[i][j].getCellState()) {
 			case Cell::CellState::Flagged:
-				drawFlag({j,i});
+				drawFlag({ j,i });
 				break;
 			case Cell::CellState::Unrevealed:
 
 				break;
 			case Cell::CellState::Revealed:
+
 				int neighbors = model.board[i][j].getNeighbors();
-				Rectangle r = BoardLayout::cellRect({j,i});
 				DrawRectangleRec(r, LIGHTGRAY);
 				DrawRectangleLinesEx(r, .5, BLACK);
 
@@ -127,6 +129,11 @@ void View::drawInidividualCells(const BoardModel& model) {
 					drawText(r.x + cellS / 2.5, r.y + cellS / 4, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
 				}
 				break;
+			}
+
+			//Highlights any flag wrongly assigned and the clicked mine
+			if (model.board[i][j].highlight == true) {
+				DrawRectangleRec(r, { 255,251,0,80 });
 			}
 		}
 	}	
@@ -193,8 +200,8 @@ void View::drawStateReset(const BoardModel& model) {
 		winningCelebration();
 		DrawTextureEx(wonFace, imagePos, 0, imageScale, WHITE);
 		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
-		drawText(cMessage.x, cMessage.y + 80, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
-		drawText(cMessage.x, cMessage.y + 120, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
+		drawText(cMessage.x, cMessage.y + 150, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
+		drawText(cMessage.x, cMessage.y + 190, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
 		break;
 	}
 
