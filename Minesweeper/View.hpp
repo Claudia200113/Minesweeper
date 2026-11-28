@@ -15,6 +15,7 @@ public:
 
     void loadTextures();
 
+
     void unloadTextures();
 
 private:
@@ -32,7 +33,8 @@ private:
     int leftB = BoardLayout::BOARD_LEFT_PADDING;
     int topB = BoardLayout::BOARD_TOP_PADDING;
 
-    std::optional<Coordinates> coords{};
+    std::optional<Coordinates> coords;
+    Vector2 mp;
 
     void drawGrid(const BoardModel& model);
 
@@ -50,4 +52,5 @@ private:
 
     void winningCelebration();
 
+    void drawHighlitedCell(const BoardModel& model);
 };

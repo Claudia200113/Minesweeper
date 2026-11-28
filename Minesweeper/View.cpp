@@ -9,8 +9,8 @@ void View::draw(const BoardModel& model) {
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
 	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130 };
-	Vector2 mp = GetMousePosition();
-	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
+	View::mp = GetMousePosition();
+	View::coords = BoardLayout::cellAt(mp);
 
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
 	DrawRectangleRounded({playArea.x - 8, playArea.y - 8, playArea.width +16, playArea.height + 16}, 0.05, 8, DARKBLUE);
@@ -22,6 +22,7 @@ void View::draw(const BoardModel& model) {
 	drawInidividualCells(model);
 	drawStats(model);
 	drawStateReset(model);
+	drawHighlitedCell(model);
 	debug(model);
 }
 
@@ -48,25 +49,6 @@ void View::drawGrid(const BoardModel& model) {
 			DrawRectangleLinesEx(r, lineThickness, BLACK);
 		}
 	}
-
-	Rectangle r{};
-
-	//Retrieves the used cell and draws a yellow square on it
-	
-	if (model.getState() == BoardModel::Playing) {
-		//Handles Mouse input
-		if (coords != std::nullopt) {
-			r = BoardLayout::cellRect(coords.value());
-		}
-		//Handles Keyboard input
-		else {
-			r = BoardLayout::cellRect(BoardLayout::keyboardCoords);
-
-		}
-
-		DrawRectangleRec(r, YELLOW);
-		DrawRectangleLinesEx(r, lineThickness, BLACK);
-	}
 }
 
 void View::debug(const BoardModel& model) {
@@ -86,7 +68,6 @@ void View::debug(const BoardModel& model) {
 					drawText(r.x + cellS / 3, r.y + cellS / 3, s, fontSize, c);
 					DrawRectangleLinesEx(r, lineThickness, BLACK);
 					int neighbors = model.board[i][j].getNeighbors();
-					//DrawRectangleRec(r, LIGHTGRAY);
 					DrawRectangleLinesEx(r, .5, BLACK);
 
 					if (neighbors == -1) {
@@ -169,7 +150,7 @@ void View::drawStats(const BoardModel& model) {
 
 void View::drawStateReset(const BoardModel& model) {
 	//Works with the button layout, sets reset button pos
-	Vector2 mp = GetMousePosition();
+	//Vector2 mp = GetMousePosition();
 	float imageScale{0.2f};
 	Coordinates cMessage{windowW - 260, 150};
 	if (model.difficulty == model.Expert) {
@@ -232,4 +213,26 @@ void View::loadTextures() {
 	View::lostFace = LoadTexture("../media/dizzy_face.png");
 	View::playingFace = LoadTexture("../media/no_mouth.png");
 	
+}
+
+void View::drawHighlitedCell(const BoardModel& model) {
+	Rectangle r{};
+
+	//Retrieves the used cell and draws a yellow square on it
+
+	if (model.getState() == BoardModel::Playing) {
+		//Handles Mouse input
+		if (coords != std::nullopt) {
+			r = BoardLayout::cellRect(coords.value());
+		}
+		//Handles Keyboard input
+		else {
+			r = BoardLayout::cellRect(BoardLayout::keyboardCoords);
+
+		}
+
+		DrawRectangleRec(r, {253,249,0,150});
+		DrawRectangleLinesEx(r, lineThickness, BLACK);
+	}
+
 }
