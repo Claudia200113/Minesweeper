@@ -38,7 +38,7 @@ void BoardModel::initializeBoard(BoardModel::Difficulty dif) {
 	}
 }
 
-void BoardModel::assignMines(const Coordinates& coords) { //TO DO: Add first click is always mine free
+void BoardModel::assignMines(const Coordinates& coords) {
 
 	int mineCount{0};
 	std::vector<int> xNearPlayer;

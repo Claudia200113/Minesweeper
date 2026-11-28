@@ -9,7 +9,8 @@ void View::draw(const BoardModel& model) {
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
 	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130 };
-	
+	Vector2 mp = GetMousePosition();
+	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
 
 	DrawRectangleRounded(background, 0.05, 8, SKYBLUE);
 	DrawRectangleRounded({playArea.x - 8, playArea.y - 8, playArea.width +16, playArea.height + 16}, 0.05, 8, DARKBLUE);
@@ -26,9 +27,6 @@ void View::draw(const BoardModel& model) {
 
 
 void View::drawGrid(const BoardModel& model) {
-	Vector2 mp = GetMousePosition();
-	std::optional<Coordinates> coords = BoardLayout::cellAt(mp);
-
 	switch (model.difficulty) {
 	case model.Beginner:
 		cellS = 400 / model.columns;
@@ -51,17 +49,24 @@ void View::drawGrid(const BoardModel& model) {
 		}
 	}
 
+	Rectangle r{};
 
-	//Draw highlighted cell
+	//Retrieves the used cell and draws a yellow square on it
+	
 	if (model.getState() == BoardModel::Playing) {
+		//Handles Mouse input
 		if (coords != std::nullopt) {
-			//Retrieves the used cell and draws a yellow square on it
-			Rectangle r = BoardLayout::cellRect(coords.value());
-			DrawRectangleRec(r, YELLOW);
-			DrawRectangleLinesEx(r, lineThickness, BLACK);
+			r = BoardLayout::cellRect(coords.value());
 		}
-	}
+		//Handles Keyboard input
+		else {
+			r = BoardLayout::cellRect(BoardLayout::keyboardCoords);
 
+		}
+
+		DrawRectangleRec(r, YELLOW);
+		DrawRectangleLinesEx(r, lineThickness, BLACK);
+	}
 }
 
 void View::debug(const BoardModel& model) {

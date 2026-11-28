@@ -3,6 +3,8 @@
 #include <cassert> // assert() in cellRect()
 
 float BoardLayout::cellSize{};
+Coordinates BoardLayout::keyboardCoords{ 0,0 };
+
 
     //Returns: Returns rectangle shape.
     //Overview: Calculates the rectangle covering all cells.

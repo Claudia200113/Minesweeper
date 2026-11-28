@@ -32,6 +32,8 @@ private:
     int leftB = BoardLayout::BOARD_LEFT_PADDING;
     int topB = BoardLayout::BOARD_TOP_PADDING;
 
+    std::optional<Coordinates> coords{};
+
     void drawGrid(const BoardModel& model);
 
     void drawText(const float& posX, const float& posY, const std::string text, const float& fontSize, const Color color);

@@ -8,6 +8,8 @@ struct BoardLayout {
     static float cellSize;
     static constexpr float BOARD_LEFT_PADDING = 100.0f;
     static constexpr float BOARD_TOP_PADDING = 150.0f;
+    static Coordinates keyboardCoords;
+
        
     static Rectangle board();
     static Rectangle cellRect(Coordinates coord);      
