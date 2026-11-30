@@ -130,7 +130,7 @@ void BoardModel::tryClick(const Coordinates& c) {
 			std::cout << "Already Revealed/Flagged " << "\n";
 			return;
 		}
-		else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
+		else if (((currentCell.getCellState() == Cell::CellState::Unrevealed || currentCell.getCellState() == Cell::CellState::Marked)) && !currentCell.getIsMine()) {
 			currentCell.revealCell();
 			clearedCells++;
 			if(currentCell.getNeighbors() == 0) floodFill(c);
@@ -149,6 +149,9 @@ void BoardModel::tryFlag(const Coordinates& c) {
 		if (state == BoardModel::Playing) {
 			rightClicks++;
 			if (currentCell.getCellState() == Cell::CellState::Flagged) {
+				currentCell.markCell();
+			}
+			else if (currentCell.getCellState() == Cell::CellState::Marked) {
 				currentCell.unrevealCell();
 			}
 			else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
@@ -174,7 +177,7 @@ void BoardModel::tryChording(const Coordinates& c) {
 					if (board[l][k].getCellState() == Cell::CellState::Flagged) {
 						flags++;
 					}
-					if (board[l][k].getCellState() == Cell::CellState::Unrevealed) {
+					if (board[l][k].getCellState() == Cell::CellState::Unrevealed || board[l][k].getCellState() == Cell::CellState::Marked) {
 						std::cout << "Called flood: " << k << "," << l << "\n";
 						unrevealCells.push_back({k,l});
 					}

@@ -104,7 +104,7 @@ void View::drawInidividualCells(const BoardModel& model) {
 
 				break;
 			case Cell::CellState::Revealed:
-
+			{
 				int neighbors = model.board[i][j].getNeighbors();
 				DrawRectangleRec(r, LIGHTGRAY);
 				DrawRectangleLinesEx(r, .5, BLACK);
@@ -116,6 +116,10 @@ void View::drawInidividualCells(const BoardModel& model) {
 					//TO DO: Center text so it looks nice
 					drawText(r.x + cellS / 2.5, r.y + cellS / 4, std::to_string(neighbors), 20, numberColors[neighbors - 1]);
 				}
+			}
+				break;
+			case Cell::CellState::Marked:
+				drawText(r.x + cellS / 4, r.y + cellS / 4, "?", 20, WHITE);
 				break;
 			}
 

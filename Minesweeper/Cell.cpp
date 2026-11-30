@@ -34,6 +34,10 @@ void Cell::unrevealCell() {
 	state = Unrevealed;
 }
 
+void Cell::markCell() {
+	state = Marked;
+}
+
 void Cell::resetCell() {
 	state = Unrevealed;
 	neighbors = 0;
