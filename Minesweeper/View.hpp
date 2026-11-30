@@ -57,4 +57,6 @@ private:
     void drawHighlitedCell(const BoardModel& model);
 
     void drawPause(const BoardModel& model);
+
+    void DrawPostGameStats(const Coordinates& cMessage, const BoardModel& model);
 };

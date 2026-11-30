@@ -156,7 +156,6 @@ void BoardModel::tryFlag(const Coordinates& c) {
 			}
 			else if (currentCell.getCellState() == Cell::CellState::Unrevealed) {
 				currentCell.flagCell();
-				std::cout << "Flagged " << "\n";
 				flags++;
 			}
 		}
@@ -166,7 +165,7 @@ void BoardModel::tryFlag(const Coordinates& c) {
 void BoardModel::tryChording(const Coordinates& c) {
 	int mines = board[c.y][c.x].getNeighbors();
 	std::vector<Coordinates> unrevealCells{};
-	int flags{};
+	int flags{0};
 	if (board[c.y][c.x].getCellState() == Cell::CellState::Revealed){
 		for (int xOff = -1; xOff <= 1; xOff++) {
 			for (int yOff = -1; yOff <= 1; yOff++) {
@@ -178,26 +177,37 @@ void BoardModel::tryChording(const Coordinates& c) {
 						flags++;
 					}
 					if (board[l][k].getCellState() == Cell::CellState::Unrevealed || board[l][k].getCellState() == Cell::CellState::Marked) {
-						std::cout << "Called flood: " << k << "," << l << "\n";
 						unrevealCells.push_back({k,l});
 					}
 				}
 			}
 		}
-	}
+	
 
-	if (mines == flags) {
-		for (int m{ 0 }; m < unrevealCells.size(); m++) {
-			Cell& c = board[unrevealCells[m].y][unrevealCells[m].x];
-			c.revealCell();
-			if (c.getNeighbors() == 0) {
-				floodFill(unrevealCells[m]); 
-				std::cout << "Called flood: " << unrevealCells[m].x << "," << unrevealCells[m].y << "\n";
-			} 
-			if (c.getIsMine()) lost({unrevealCells[m]}); 
+		if (mines == flags) {
+			usefulChords++;
+			for (int m{ 0 }; m < unrevealCells.size(); m++) {
+				Cell& c = board[unrevealCells[m].y][unrevealCells[m].x];
+				c.revealCell();
+				if (c.getNeighbors() == 0) {
+					floodFill(unrevealCells[m]); 
+					std::cout << "Called flood: " << unrevealCells[m].x << "," << unrevealCells[m].y << "\n";
+				} 
+				if (c.getIsMine()) {
+					lost({ unrevealCells[m] });
+				} 
+			}
+		}
+		else {
+			//Handles when chording is called, but the number of flag around the cell does not match the neighbors shown.
+			wastedChords++;
 		}
 	}
-	
+	else {
+		//Handles when click is not valid. Ex: Cell is flagged/marked/unrevealed.
+		wastedChords++;
+	}
+
 	unrevealCells.clear();
 	
 }

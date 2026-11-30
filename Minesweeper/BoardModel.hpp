@@ -16,6 +16,8 @@ public:
 	float dt{0};
 	int leftClicks{ 0 };
 	int rightClicks{ 0 };
+	int usefulChords{0};
+	int wastedChords{0};
 
 	bool debugMode{false};
 

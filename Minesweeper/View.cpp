@@ -184,18 +184,20 @@ void View::drawStateReset(const BoardModel& model) {
 		}
 		break;
 	case model.Lost:
+		DrawPostGameStats(cMessage, model);
 		drawText(cMessage.x, cMessage.y, "YOU LOST! :(", 22, BLACK);
 		DrawTextureEx(lostFace, imagePos, 0, imageScale,WHITE);
 		break;
 	case model.Won:
 		//TO DO: Add screen shake and fireworks
 		winningCelebration();
+		DrawPostGameStats(cMessage, model);
 		DrawTextureEx(wonFace, imagePos, 0, imageScale, WHITE);
 		drawText(cMessage.x, cMessage.y, "YOU WON!! :)", 22, BLACK);
-		drawText(cMessage.x, cMessage.y + 150, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
-		drawText(cMessage.x, cMessage.y + 190, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
 		break;
 	}
+
+	
 
 	//Draws a yellow rec on top of the reset button
 	if (index == 1) DrawRectangleRec(resetB, { 255,251,0,80});
@@ -261,4 +263,11 @@ void View::drawPause(const BoardModel& model) {
 		DrawRectangleRec(playArea, BLACK);
 		drawText(playArea.width/2 - 20, playArea.height/2 + 20, "PAUSED", 50, WHITE);
 	}
+}
+
+void View::DrawPostGameStats(const Coordinates& cMessage, const BoardModel& model) {
+	drawText(cMessage.x, cMessage.y + 150, TextFormat("Left Clicks: %d", model.leftClicks), 19, BLACK);
+	drawText(cMessage.x, cMessage.y + 190, TextFormat("Right Clicks: %d", model.rightClicks), 19, BLACK);
+	drawText(cMessage.x, cMessage.y + 230, TextFormat("Useful Chords: %d", model.usefulChords), 19, BLACK);
+	drawText(cMessage.x, cMessage.y + 270, TextFormat("Wasted Chords: %d", model.wastedChords), 19, BLACK);
 }
