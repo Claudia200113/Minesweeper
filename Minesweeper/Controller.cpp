@@ -12,7 +12,7 @@ void Controller::handleInput(BoardModel& model) {
 	model.initializeBoard(BoardModel::Beginner);
 	std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 
-	//Mouse inputs
+	//Click
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 		int isResetButton = ButtonsLayout::buttonAt(GetMousePosition());
 
@@ -37,8 +37,9 @@ void Controller::handleInput(BoardModel& model) {
 	//Flag click
 	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 		if (cellCoords != std::nullopt) {
-			checkFirstClick(model, cellCoords);
-			model.tryFlag(cellCoords.value());
+			if (firstClick) {
+				model.tryFlag(cellCoords.value());
+			}
 		}
 	}
 

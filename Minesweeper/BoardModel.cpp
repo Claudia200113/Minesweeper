@@ -166,19 +166,20 @@ void BoardModel::tryChording(const Coordinates& c) {
 	int mines = board[c.y][c.x].getNeighbors();
 	std::vector<Coordinates> unrevealCells{};
 	int flags{};
-
-	for (int xOff = -1; xOff <= 1; xOff++) {
-		for (int yOff = -1; yOff <= 1; yOff++) {
-			int k = c.x + xOff; //Columns
-			int l = c.y + yOff; //Rows
-			//Makes sure that cells are inside the board. This applies for cells in the permiter.
-			if (k > -1 && k < columns && l > -1 && l < rows) {
-				if (board[l][k].getCellState() == Cell::CellState::Flagged) {
-					flags++;
-				}
-				if (board[l][k].getCellState() == Cell::CellState::Unrevealed) {
-					std::cout << "Called flood: " << k << "," << l << "\n";
-					unrevealCells.push_back({k,l});
+	if (board[c.y][c.x].getCellState() == Cell::CellState::Revealed){
+		for (int xOff = -1; xOff <= 1; xOff++) {
+			for (int yOff = -1; yOff <= 1; yOff++) {
+				int k = c.x + xOff; //Columns
+				int l = c.y + yOff; //Rows
+				//Makes sure that cells are inside the board. This applies for cells in the permiter.
+				if (k > -1 && k < columns && l > -1 && l < rows) {
+					if (board[l][k].getCellState() == Cell::CellState::Flagged) {
+						flags++;
+					}
+					if (board[l][k].getCellState() == Cell::CellState::Unrevealed) {
+						std::cout << "Called flood: " << k << "," << l << "\n";
+						unrevealCells.push_back({k,l});
+					}
 				}
 			}
 		}

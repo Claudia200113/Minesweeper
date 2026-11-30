@@ -7,24 +7,12 @@
       "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\Controller.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\ButtonsLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\ButtonsLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\Controller.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\Controller.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\ButtonsLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\BoardModel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -33,6 +21,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\Controller.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|solutionrelative:Minesweeper\\Controller.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8AFABA50-0332-4F31-8785-0D7BC71FA9C7}|Minesweeper\\Minesweeper.vcxproj|C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\Minesweeper.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -54,7 +54,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "ButtonsLayout.hpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.hpp",
               "RelativeDocumentMoniker": "Minesweeper\\ButtonsLayout.hpp",
@@ -62,19 +62,21 @@
               "RelativeToolTip": "Minesweeper\\ButtonsLayout.hpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-30T02:46:09.138Z"
+              "WhenOpened": "2026-11-30T02:46:09.138Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "ButtonsLayout.cpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.cpp",
               "RelativeDocumentMoniker": "Minesweeper\\ButtonsLayout.cpp",
               "ToolTip": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\ButtonsLayout.cpp",
               "RelativeToolTip": "Minesweeper\\ButtonsLayout.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-30T02:45:55.108Z"
+              "WhenOpened": "2026-11-30T02:45:55.108Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -84,14 +86,14 @@
               "RelativeDocumentMoniker": "Minesweeper\\Controller.cpp",
               "ToolTip": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\Controller.cpp",
               "RelativeToolTip": "Minesweeper\\Controller.cpp",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAABsAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACgAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-20T00:36:25.861Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Controller.hpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\Controller.hpp",
               "RelativeDocumentMoniker": "Minesweeper\\Controller.hpp",
@@ -103,7 +105,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "View.hpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.hpp",
               "RelativeDocumentMoniker": "Minesweeper\\View.hpp",
@@ -115,7 +117,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "View.cpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\View.cpp",
               "RelativeDocumentMoniker": "Minesweeper\\View.cpp",
@@ -123,8 +125,7 @@
               "RelativeToolTip": "Minesweeper\\View.cpp",
               "ViewState": "AgIAAMUAAAAAAAAAAAAwwAEBAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-19T00:06:14.64Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-19T00:06:14.64Z"
             },
             {
               "$type": "Document",
@@ -152,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 4,
               "Title": "BoardModel.hpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\BoardModel.hpp",
               "RelativeDocumentMoniker": "Minesweeper\\BoardModel.hpp",
@@ -160,19 +161,21 @@
               "RelativeToolTip": "Minesweeper\\BoardModel.hpp",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABEAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-27T01:35:20.695Z"
+              "WhenOpened": "2026-11-27T01:35:20.695Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "BoardModel.cpp",
               "DocumentMoniker": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\BoardModel.cpp",
               "RelativeDocumentMoniker": "Minesweeper\\BoardModel.cpp",
               "ToolTip": "C:\\Users\\crodriguezmeza\\Desktop\\Assignments\\Kyle\\Minesweeper\\Minesweeper\\BoardModel.cpp",
               "RelativeToolTip": "Minesweeper\\BoardModel.cpp",
-              "ViewState": "AgIAAAMBAAAAAAAAAAAiwCIBAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAiwKgAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-17T23:34:35.148Z"
+              "WhenOpened": "2026-11-17T23:34:35.148Z",
+              "EditorCaption": ""
             }
           ]
         }
