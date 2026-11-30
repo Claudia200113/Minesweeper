@@ -9,7 +9,7 @@ void Controller::handleInput(BoardModel& model) {
 	const int key = GetKeyPressed();
 	model.runTimer();
 
-	model.initializeBoard(BoardModel::Intermediate);
+	model.initializeBoard(BoardModel::Beginner);
 	std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 
 	//Mouse inputs
@@ -25,6 +25,7 @@ void Controller::handleInput(BoardModel& model) {
 
 		if (isResetButton == 1) {
 			firstClick = false;
+			BoardLayout::keyboardCoords = { 0,0 };
 			model.resetBoard();
 		}
 
@@ -65,6 +66,7 @@ void Controller::handleInput(BoardModel& model) {
 	
 	if (key == KEY_R) {
 		firstClick = false;
+		BoardLayout::keyboardCoords = { 0,0 };
 		model.resetBoard();
 	}
 
