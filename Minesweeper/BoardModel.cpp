@@ -131,13 +131,11 @@ void BoardModel::tryClick(const Coordinates& c) {
 			return;
 		}
 		else if ((currentCell.getCellState() == Cell::CellState::Unrevealed) && !currentCell.getIsMine()) {
-			std::cout << "Revealed " << "\n";
 			currentCell.revealCell();
 			clearedCells++;
 			if(currentCell.getNeighbors() == 0) floodFill(c);
 		}
 		else if (currentCell.getIsMine()) {
-			std::cout << "Lost, revealing all mines " << "\n";
 			lost(c);
 		}
 		won();

@@ -9,7 +9,7 @@ void Controller::handleInput(BoardModel& model) {
 	const int key = GetKeyPressed();
 	model.runTimer();
 
-	model.initializeBoard(BoardModel::Beginner);
+	model.initializeBoard(BoardModel::Intermediate);
 	std::optional<Coordinates> cellCoords = BoardLayout::cellAt(GetMousePosition());
 
 	//Click
