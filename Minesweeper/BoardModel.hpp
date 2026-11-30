@@ -43,6 +43,8 @@ public:
 
 	void resetBoard();
 
+	void pauseGame();
+
 private:
 
 	int clearedCells{0};

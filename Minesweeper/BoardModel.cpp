@@ -278,3 +278,16 @@ void BoardModel::resetBoard() {
 		}
 	}
 }
+
+void BoardModel::pauseGame() {
+	//Handles if the game was already paused
+	if (state == Paused) {
+		shouldRunTimer = true;
+		state = Playing;
+	}
+	//Handles pausing the game 
+	else {
+		state = Paused;
+		shouldRunTimer = false;
+	}
+}

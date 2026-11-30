@@ -7,7 +7,7 @@
 void View::draw(const BoardModel& model) {
 	ClearBackground(BLACK);
 	Rectangle background{ 25,25,windowW - 50,windowH - 50 };
-	Rectangle playArea{ 75,100,windowW - 150 ,windowH - 300 };
+	View::playArea = {75,100,windowW - 150 ,windowH - 300 };
 	Rectangle statsArea{ 75,windowH - 180,windowW - 150,130 };
 	View::mp = GetMousePosition();
 	View::coords = BoardLayout::cellAt(mp);
@@ -23,6 +23,7 @@ void View::draw(const BoardModel& model) {
 	drawStats(model);
 	drawStateReset(model);
 	drawHighlitedCell(model);
+	drawPause(model);
 	debug(model);
 }
 
@@ -235,4 +236,25 @@ void View::drawHighlitedCell(const BoardModel& model) {
 		DrawRectangleLinesEx(r, lineThickness, BLACK);
 	}
 
+}
+
+void View::drawPause(const BoardModel& model) {
+	//Creates pause button
+	Rectangle pauseB = { windowW - 100, 40, 30,30 };
+	ButtonsLayout::pauseButton = pauseB;
+	DrawRectangleRec({ pauseB.x - 4, pauseB.y - 4, pauseB.width + 8, pauseB.height + 8 }, DARKGRAY);
+	DrawRectangleRec(pauseB, GRAY);
+	DrawLineEx({ pauseB.x + pauseB.width / 3, pauseB.y + 5 }, { pauseB.x + pauseB.width / 3, pauseB.y + 25 }, 4, BLACK);
+	DrawLineEx({pauseB.x + 20, pauseB.y + 5}, { pauseB.x + 20, pauseB.y + 25}, 4, BLACK);
+	void DrawLineEx(Vector2 startPos, Vector2 endPos, float thick, Color color);
+
+	int index = ButtonsLayout::buttonAt(mp);
+	//Draws a yellow rec on top of the pause button
+	if (index == 2) DrawRectangleRec(pauseB, { 255,251,0,80 });
+
+	//Hides board when game is paused
+	if (model.getState() == model.Paused) {
+		DrawRectangleRec(playArea, BLACK);
+		drawText(playArea.width/2 - 20, playArea.height/2 + 20, "PAUSED", 50, WHITE);
+	}
 }

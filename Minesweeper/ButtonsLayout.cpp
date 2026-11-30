@@ -3,6 +3,7 @@
 #include <cassert> // assert() in cellRect()
 
 Rectangle ButtonsLayout::resetButton;
+Rectangle ButtonsLayout::pauseButton;
 bool ButtonsLayout::clicking{false};
 
 /*Rectangle ButtonsLayout::cellRect(Coordinates coord) {
@@ -17,7 +18,9 @@ int ButtonsLayout::buttonAt(Vector2 point) {
     if (CheckCollisionPointRec(point, resetButton)) {
         return 1;
     }
-    // Return nullopt only when the point is off the board.
+    else if (CheckCollisionPointRec(point, pauseButton)) {
+        return 2;
+    }
     return 0;
     
 }

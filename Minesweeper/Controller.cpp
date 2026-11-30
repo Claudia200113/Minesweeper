@@ -14,7 +14,7 @@ void Controller::handleInput(BoardModel& model) {
 
 	//Mouse inputs
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-		bool isResetButton = ButtonsLayout::buttonAt(GetMousePosition());
+		int isResetButton = ButtonsLayout::buttonAt(GetMousePosition());
 
 		if (cellCoords != std::nullopt) {
 			checkFirstClick(model, cellCoords);
@@ -23,12 +23,17 @@ void Controller::handleInput(BoardModel& model) {
 			ButtonsLayout::clicking = false;
 		}		
 
-		if (isResetButton) {
+		if (isResetButton == 1) {
 			firstClick = false;
 			model.resetBoard();
 		}
+
+		if (isResetButton == 2) {
+			model.pauseGame();
+		}
 	}
 	
+	//Flag click
 	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 		if (cellCoords != std::nullopt) {
 			checkFirstClick(model, cellCoords);
@@ -36,6 +41,7 @@ void Controller::handleInput(BoardModel& model) {
 		}
 	}
 
+	//Chording click
 	if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)) {
 		if (cellCoords != std::nullopt) {
 			if (firstClick) {

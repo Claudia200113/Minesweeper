@@ -6,6 +6,7 @@
 
 struct ButtonsLayout {
     static Rectangle resetButton;
+    static Rectangle pauseButton;
     static bool clicking;
 
     static Rectangle board();

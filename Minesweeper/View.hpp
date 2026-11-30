@@ -27,6 +27,8 @@ private:
     Texture clickingFace{};
     Texture lostFace{};
     Texture playingFace{};
+
+    Rectangle playArea{};
     
     std::vector<Color> numberColors{BLUE,LIME,MAROON,DARKBLUE,BROWN,SKYBLUE,BLACK,GRAY};
 
@@ -53,4 +55,6 @@ private:
     void winningCelebration();
 
     void drawHighlitedCell(const BoardModel& model);
+
+    void drawPause(const BoardModel& model);
 };
