@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Audio.cpp" />
     <ClCompile Include="BoardLayout.cpp" />
     <ClCompile Include="BoardModel.cpp" />
     <ClCompile Include="ButtonsLayout.cpp" />
@@ -148,6 +149,7 @@
     <ClCompile Include="View.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Audio.hpp" />
     <ClInclude Include="BoardLayout.hpp" />
     <ClInclude Include="BoardModel.hpp" />
     <ClInclude Include="ButtonsLayout.hpp" />

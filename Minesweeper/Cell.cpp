@@ -1,5 +1,5 @@
 #include "Cell.hpp"
-
+#include "Audio.hpp"
 
 bool Cell::getIsMine() const {
 
@@ -27,6 +27,7 @@ void Cell::revealCell() {
 }
 
 void Cell::flagCell() {
+	Audio::playSound(Audio::soundID::Flag);
 	state = Flagged;
 }
 

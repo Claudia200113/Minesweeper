@@ -1,5 +1,6 @@
 #include "BoardModel.hpp"
 #include "BoardLayout.hpp"
+#include "Audio.hpp"
 #include <iostream>
 #include <random>
 #include <algorithm>
@@ -131,6 +132,7 @@ void BoardModel::tryClick(const Coordinates& c) {
 			return;
 		}
 		else if (((currentCell.getCellState() == Cell::CellState::Unrevealed || currentCell.getCellState() == Cell::CellState::Marked)) && !currentCell.getIsMine()) {
+			Audio::playSound(Audio::soundID::Reveal);
 			currentCell.revealCell();
 			clearedCells++;
 			if(currentCell.getNeighbors() == 0) floodFill(c);
@@ -171,7 +173,7 @@ void BoardModel::tryChording(const Coordinates& c) {
 			for (int yOff = -1; yOff <= 1; yOff++) {
 				int k = c.x + xOff; //Columns
 				int l = c.y + yOff; //Rows
-				//Makes sure that cells are inside the board. This applies for cells in the permiter.
+				//Makes sure that cells are inside the board. This applies for cells in the permitter.
 				if (k > -1 && k < columns && l > -1 && l < rows) {
 					if (board[l][k].getCellState() == Cell::CellState::Flagged) {
 						flags++;
@@ -219,6 +221,7 @@ BoardModel::GameState BoardModel::getState() const{
 void BoardModel::lost(const Coordinates& c) {
 	state = Lost;
 	shouldRunTimer = false;
+	Audio::playSound(Audio::soundID::Explosion);
 	//Highlights clicked cell
 	for (int i{ 0 }; i < rows; i++) { //Rows - Y
 		for (int j{ 0 }; j < columns; j++) { //Columns - X
@@ -239,6 +242,7 @@ void BoardModel::lost(const Coordinates& c) {
 
 void BoardModel::won() {
 	if (clearedCells + mines == rows * columns) {
+		Audio::playSound(Audio::soundID::Win);
 		state = Won;
 		shouldRunTimer = false;
 		for (int i{ 0 }; i < rows; i++) { //Rows - Y
